@@ -62,6 +62,14 @@ h2{color:var(--gold);font-size:22px;margin-top:34px}
 .st .p{color:var(--mut);font-size:15px}
 .tg{display:inline-block;font-size:12.5px;border:1px solid rgba(95,208,255,.45);color:#9fe9ff;border-radius:99px;padding:0 10px;margin-top:6px}
 .nxb{display:inline-block;font-size:12.5px;background:var(--gold);color:#04102a;border-radius:99px;padding:0 10px;margin-inline-start:8px;font-weight:700}
+.bl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.bl button{font:inherit;font-size:15px;min-height:40px;padding:4px 14px;border-radius:99px;border:1px solid rgba(255,207,92,.5);background:rgba(255,207,92,.06);color:var(--gold2);cursor:pointer}
+.bl button[aria-pressed=true]{background:var(--gold);color:#04102a;border-color:var(--gold)}
+.bl button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.bc{margin-top:12px;border:1px solid rgba(255,207,92,.6);border-radius:16px;padding:12px 16px;background:var(--glass)}
+.bc h3{color:var(--gold);font-size:19px;margin:0}.bc .ar{color:var(--mut);font-size:15px}
+.bc ul{list-style:none;margin:8px 0 0;padding:0}.bc li{padding:6px 0;border-top:1px solid rgba(120,180,255,.13)}.bc li b{color:var(--gold2)}.bc li span{color:var(--mut)}
+.hint{color:var(--mut);font-size:14px;margin-top:12px}
 footer{color:var(--mut);font-size:13.5px;margin-top:34px}
 .empty{color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
@@ -74,6 +82,9 @@ footer{color:var(--mut);font-size:13.5px;margin-top:34px}
   <div class="sync"><span class="live"></span><span>تتحدث تلقائياً مع كل اعتماد</span><span id="at"></span></div>
   <p class="lead" id="lead">جارٍ التحميل…</p>
   <div class="map"><svg id="map" role="img" aria-label="خريطة المحافل المعتمدة لعام 2027"></svg></div>
+  <p class="hint">اضغط على اسم الجهاز لعرض محافله المعتمدة وموقعها على الخريطة.</p>
+  <div class="bl" id="bl"></div>
+  <div class="bc" id="bc" aria-live="polite" hidden></div>
   <h2>الخط الزمني</h2>
   <div class="tlw"><div id="tl"></div></div>
   <div class="rk" id="rk"></div>
@@ -94,6 +105,19 @@ const city=e=>String(e.place||"").split("·")[0].trim();
 const posOf=e=>{const la=parseFloat(e.lat),lo=parseFloat(e.lon);if(!isNaN(la)&&!isNaN(lo))return [la,lo];return CITY[city(e)]||null};
 const when=e=>okD(e.start)?String(e.period||"").replace(" 2027",""):"قيد التأكيد";
 let EV=[],world=null;
+const BAR={"UN Women":"هيئة الأمم المتحدة للمرأة","ECOSOC":"المجلس الاقتصادي والاجتماعي","DPO":"إدارة عمليات السلام","UNODC":"مكتب الأمم المتحدة المعني بالمخدرات والجريمة","UNEP":"برنامج الأمم المتحدة للبيئة","UNFCCC":"اتفاقية الأمم المتحدة الإطارية بشأن تغير المناخ","UNIDIR":"معهد الأمم المتحدة لبحوث نزع السلاح","ITU":"الاتحاد الدولي للاتصالات","UNDRR":"مكتب الأمم المتحدة للحد من مخاطر الكوارث","UNICRI":"معهد الأمم المتحدة الأقاليمي لبحوث الجريمة والعدالة","UNOCT":"مكتب الأمم المتحدة لمكافحة الإرهاب","UNICEF":"منظمة الأمم المتحدة للطفولة","IOM":"المنظمة الدولية للهجرة","INTERPOL":"الإنتربول","شعبة الشرطة":"شعبة شرطة الأمم المتحدة"};
+const bodiesOf=e=>String(e.place||"").split("·").slice(1).join("·").split(/[\/+،,]| و /).map(x=>x.trim()).filter(x=>x&&!/وزارة الداخلية|حكومة/.test(x));
+let SEL="";
+function bodies(){
+  const B=[...new Set(EV.flatMap(bodiesOf))];if(SEL&&!B.includes(SEL))SEL="";
+  document.getElementById("bl").innerHTML=B.map(b=>`<button type="button" data-b="${esc(b)}" aria-pressed="${b===SEL}">${esc(b)}</button>`).join("");
+  const bc=document.getElementById("bc");
+  if(!SEL){bc.hidden=true;bc.innerHTML="";return}
+  const L=EV.filter(e=>bodiesOf(e).includes(SEL));
+  bc.hidden=false;bc.innerHTML=`<h3>${esc(SEL)}</h3>${BAR[SEL]?`<div class="ar">${esc(BAR[SEL])}</div>`:""}<ul>${L.map(e=>`<li><b>${esc(e.short)}</b> <span>· ${esc(when(e))} · ${esc(city(e))}</span></li>`).join("")}</ul>`;
+}
+document.getElementById("bl").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;SEL=SEL===b.dataset.b?"":b.dataset.b;bodies();draw()});
+
 
 function draw(){
   const svg=document.getElementById("map");if(!world||!window.d3||!window.topojson){return}
@@ -108,6 +132,8 @@ function draw(){
   const fs=sm?10:14;
   Object.values(G).forEach(g=>{
     const [x,y]=proj([g.at[1],g.at[0]]);
+    const hit=!SEL||g.list.some(e=>bodiesOf(e).includes(SEL));
+    if(!hit){s+=`<circle cx="${x}" cy="${y}" r="${sm?5:7}" fill="#ffcf5c" opacity=".3"/>`;return}
     s+=`<circle class="pulse" cx="${x}" cy="${y}" r="9" fill="none" stroke="#ffcf5c" stroke-width="2.5"/><circle class="pulse d2" cx="${x}" cy="${y}" r="9" fill="none" stroke="#ffcf5c" stroke-width="2"/><circle class="blinkdot" cx="${x}" cy="${y}" r="${sm?6:9}" fill="#ffcf5c" style="filter:drop-shadow(0 0 10px #ffcf5c)"/>`;
     if(sm){s+=`<text class="lbl" direction="rtl" x="${x.toFixed(1)}" y="${(y-16).toFixed(1)}" font-size="13" text-anchor="middle" fill="#ffe7a8">${esc(g.c+" · "+g.list.length)}</text>`;return}
     const a=x>W*0.5?"end":"start",lx=x+(a==="start"?18:-18);
@@ -131,6 +157,7 @@ function render(){
   const sorted=A.slice().sort((a,b)=>String(a.start||"9999").localeCompare(String(b.start||"9999")));
   document.getElementById("jr").innerHTML=sorted.map(e=>{const past=okD(e.start)&&T(okD(e.end)?e.end:e.start)<now,isNx=nx&&e===nx,org=String(e.place||"").split("·").slice(1).join("·").trim();
     return `<div class="st${past?" past":""}${isNx?" nx":""}"><div class="d">${esc(okD(e.start)?String(e.period||"").replace(" 2027",""):"قيد التأكيد")}${isNx?`<span class="nxb">القادم · بعد ${Math.max(0,Math.ceil((T(e.start)-now)/864e5))} يوماً</span>`:""}</div><h3>${esc(e.short)}</h3><div class="p">${esc(city(e))}${org?" · "+esc(org):""}</div>${e.track?`<span class="tg">${esc(e.track)}</span>`:""}</div>`}).join("")||'<p class="empty">لا محافل معتمدة بعد.</p>';
+  bodies();
   draw();
 }
 

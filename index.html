@@ -106,7 +106,7 @@ const posOf=e=>{const la=parseFloat(e.lat),lo=parseFloat(e.lon);if(!isNaN(la)&&!
 const when=e=>okD(e.start)?String(e.period||"").replace(" 2027",""):"قيد التأكيد";
 let EV=[],world=null;
 const BAR={"UN Women":"هيئة الأمم المتحدة للمرأة","ECOSOC":"المجلس الاقتصادي والاجتماعي","DPO":"إدارة عمليات السلام","UNODC":"مكتب الأمم المتحدة المعني بالمخدرات والجريمة","UNEP":"برنامج الأمم المتحدة للبيئة","UNFCCC":"اتفاقية الأمم المتحدة الإطارية بشأن تغير المناخ","UNIDIR":"معهد الأمم المتحدة لبحوث نزع السلاح","ITU":"الاتحاد الدولي للاتصالات","UNDRR":"مكتب الأمم المتحدة للحد من مخاطر الكوارث","UNICRI":"معهد الأمم المتحدة الأقاليمي لبحوث الجريمة والعدالة","UNOCT":"مكتب الأمم المتحدة لمكافحة الإرهاب","UNICEF":"منظمة الأمم المتحدة للطفولة","IOM":"المنظمة الدولية للهجرة","INTERPOL":"الإنتربول","شعبة الشرطة":"شعبة شرطة الأمم المتحدة"};
-const bodiesOf=e=>String(e.place||"").split("·").slice(1).join("·").split(/[\/+،,]| و /).map(x=>x.trim()).filter(x=>x&&!/وزارة الداخلية|حكومة/.test(x));
+const bodiesOf=e=>String(e.place||"").split("·").slice(1).join("·").split(/[\/+،,]|\s+و(?=ال)/).map(x=>x.trim()).filter(x=>x&&!/وزارة|حكومة|الخارجية/.test(x));
 let SEL="";
 function bodies(){
   const B=[...new Set(EV.flatMap(bodiesOf))];if(SEL&&!B.includes(SEL))SEL="";

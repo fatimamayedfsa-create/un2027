@@ -58,7 +58,7 @@ footer{color:var(--mut);font-size:13.5px;margin-top:34px}
 </head>
 <body>
 <main>
-  <div class="kick"><i></i>وزارة الداخلية · قسم الأمم المتحدة والمنظمات الدولية</div>
+  <div class="kick"><i></i>وزارة الداخلية · قسم المنظمات الأممية</div>
   <h1>المحافل المعتمدة 2027</h1>
   <div class="sync"><span class="live"></span><span>تتحدث تلقائياً مع كل اعتماد</span><span id="at"></span></div>
   <p class="lead" id="lead">جارٍ التحميل…</p>
@@ -86,7 +86,7 @@ let EV=[],world=null;
 
 function draw(){
   const svg=document.getElementById("map");if(!world||!window.d3||!window.topojson){return}
-  const W=Math.max(320,svg.clientWidth||1000),sm=W<620,H=Math.round(W*0.44);
+  const W=Math.max(300,svg.clientWidth||1000),sm=W<620,H=Math.round(W*(sm?0.56:0.44));
   const feats=topojson.feature(world,world.objects.countries).features.filter(f=>f.properties.name!=="Antarctica");
   const proj=d3.geoNaturalEarth1().fitExtent([[8,8],[W-8,H-8]],{type:"FeatureCollection",features:feats}),path=d3.geoPath(proj);
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
@@ -98,6 +98,7 @@ function draw(){
   Object.values(G).forEach(g=>{
     const [x,y]=proj([g.at[1],g.at[0]]);
     s+=`<circle class="pulse" cx="${x}" cy="${y}" r="9" fill="none" stroke="#ffcf5c" stroke-width="2.5"/><circle class="pulse d2" cx="${x}" cy="${y}" r="9" fill="none" stroke="#ffcf5c" stroke-width="2"/><circle class="blinkdot" cx="${x}" cy="${y}" r="${sm?6:9}" fill="#ffcf5c" style="filter:drop-shadow(0 0 10px #ffcf5c)"/>`;
+    if(sm){s+=`<text class="lbl" direction="rtl" x="${x.toFixed(1)}" y="${(y-16).toFixed(1)}" font-size="13" text-anchor="middle" fill="#ffe7a8">${esc(g.c+" · "+g.list.length)}</text>`;return}
     const a=x>W*0.5?"end":"start",lx=x+(a==="start"?18:-18);
     const lines=[g.c,...g.list.map(e=>"\u2068"+e.short+"\u2069 · \u2068"+when(e)+"\u2069")];
     const y0=Math.max(fs+8,y-(lines.length-1)*fs*0.65);

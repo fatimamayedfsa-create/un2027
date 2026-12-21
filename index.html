@@ -51,6 +51,17 @@ h2{color:var(--gold);font-size:22px;margin-top:34px}
 .cs2{display:flex;flex-wrap:wrap;gap:8px}
 .c2{border:1px solid rgba(255,207,92,.35);background:rgba(255,207,92,.06);border-radius:12px;padding:5px 11px;font-size:14px}.c2 b{color:var(--gold)}.c2 span{color:var(--mut);margin-inline-start:6px}
 @media(max-width:640px){.lane{grid-template-columns:1fr;gap:4px}}
+.jr{position:relative;margin-top:16px;padding-inline-start:30px}
+.jr::before{content:"";position:absolute;inset-inline-start:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(rgba(255,207,92,.7),rgba(95,208,255,.35))}
+.st{position:relative;padding:12px 16px;margin-bottom:12px;border:1px solid var(--edge);border-radius:16px;background:var(--glass)}
+.st::before{content:"";position:absolute;inset-inline-start:-27px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px rgba(255,207,92,.18),0 0 14px var(--gold)}
+.st.past{opacity:.55}.st.past::before{background:#3a5a9a;box-shadow:none}
+.st.nx{border-color:rgba(255,207,92,.7)}
+.st .d{color:var(--cyan);font-size:15px}
+.st h3{color:var(--gold);font-size:19px;margin:2px 0 4px}
+.st .p{color:var(--mut);font-size:15px}
+.tg{display:inline-block;font-size:12.5px;border:1px solid rgba(95,208,255,.45);color:#9fe9ff;border-radius:99px;padding:0 10px;margin-top:6px}
+.nxb{display:inline-block;font-size:12.5px;background:var(--gold);color:#04102a;border-radius:99px;padding:0 10px;margin-inline-start:8px;font-weight:700}
 footer{color:var(--mut);font-size:13.5px;margin-top:34px}
 .empty{color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
@@ -66,8 +77,8 @@ footer{color:var(--mut);font-size:13.5px;margin-top:34px}
   <h2>الخط الزمني</h2>
   <div class="tlw"><div id="tl"></div></div>
   <div class="rk" id="rk"></div>
-  <h2>الرود ماب حسب المسار</h2>
-  <div class="lanes" id="lanes"></div>
+  <h2>الرود ماب</h2>
+  <div class="jr" id="jr"></div>
   <footer>حدود الدول على الخريطة توضيحية.</footer>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
@@ -117,7 +128,9 @@ function render(){
   const now=Date.now(),fut=D.filter(e=>T(okD(e.end)?e.end:e.start)>=now),nx=fut[0];
   const tr=[...new Set(A.map(e=>e.track).filter(Boolean))];
   document.getElementById("rk").innerHTML=`<span><b>${A.length}</b>محافل معتمدة</span><span><b>${A.filter(e=>e.prio==="قصوى").length}</b>بأولوية قصوى</span><span><b>${tr.length}</b>مسارات</span>`+(nx?`<span><b>${Math.max(0,Math.ceil((T(nx.start)-now)/864e5))}</b>يوماً على أقرب محفل: ${esc(nx.short)}</span>`:"");
-  document.getElementById("lanes").innerHTML=tr.map(t=>`<div class="lane"><h3>${esc(t)}</h3><div class="cs2">${A.filter(e=>e.track===t).map(e=>`<span class="c2"><b>${esc(e.short)}</b><span>${esc(when(e))}</span></span>`).join("")}</div></div>`).join("")||'<p class="empty">لا محافل معتمدة بعد.</p>';
+  const sorted=A.slice().sort((a,b)=>String(a.start||"9999").localeCompare(String(b.start||"9999")));
+  document.getElementById("jr").innerHTML=sorted.map(e=>{const past=okD(e.start)&&T(okD(e.end)?e.end:e.start)<now,isNx=nx&&e===nx,org=String(e.place||"").split("·").slice(1).join("·").trim();
+    return `<div class="st${past?" past":""}${isNx?" nx":""}"><div class="d">${esc(okD(e.start)?String(e.period||"").replace(" 2027",""):"قيد التأكيد")}${isNx?`<span class="nxb">القادم · بعد ${Math.max(0,Math.ceil((T(e.start)-now)/864e5))} يوماً</span>`:""}</div><h3>${esc(e.short)}</h3><div class="p">${esc(city(e))}${org?" · "+esc(org):""}</div>${e.track?`<span class="tg">${esc(e.track)}</span>`:""}</div>`}).join("")||'<p class="empty">لا محافل معتمدة بعد.</p>';
   draw();
 }
 

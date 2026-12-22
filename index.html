@@ -7,89 +7,95 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="المحافل 2027">
-<meta name="theme-color" content="#14284B">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314284B'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23B08D57'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23B08D57' stroke-width='3' opacity='.6'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#F6F1E7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314284B'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23E9C98F'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23E9C98F' stroke-width='3' opacity='.6'/%3E%3C/svg%3E">
 <style>
-:root{color-scheme:light;--bg:#F6F1E7;--glass:#FFFFFF;--edge:#E6DCC8;--gold:#B08D57;--gold2:#14284B;--txt:#111827;--mut:#5B6474;--cyan:#2B5F96;--navy:#14284B}
+:root{color-scheme:light;--bg:#F6F1E7;--card:#FFFFFF;--line:#E6DCC8;--navy:#14284B;--blue:#2B5F96;--gold:#B08D57;--gold2:#E9C98F;--goldText:#8A6A3A;--ink:#111827;--mut:#5B6474}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--txt);font:18px/1.65 "Times New Roman",Times,serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0px)}
-body::before{content:"";position:fixed;inset:0 0 auto 0;height:6px;background:#14284B;z-index:2}
-main{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 2.2rem) max(5vw,16px) 3rem}
-h1,h2,h3{font-family:"Times New Roman",Times,serif;margin:0;line-height:1.15}
-h1{font-size:clamp(34px,5vw,56px);color:#14284B;margin-top:8px}
-h2{color:#14284B;border-bottom:2px solid var(--gold);display:inline-block;padding-bottom:4px;font-size:22px;margin-top:34px}
-.kick{display:inline-flex;align-items:center;gap:8px;color:var(--cyan);font-size:14.5px}
-.kick i,.live{width:8px;height:8px;border-radius:50%;flex:none}
-.kick i{background:var(--gold);animation:blink 1.6s infinite}
-.sync{color:var(--mut);font-size:14.5px;margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.live{background:#1E7A46;animation:blink 2s infinite}
-.lead{color:#3a4456;margin:10px 0 0}
-.map{margin-top:22px}
-.map svg{display:block;width:100%;height:auto;direction:ltr;border-radius:22px;border:1px solid var(--edge);background:#fff}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Times New Roman",Times,serif;overflow-x:clip}
+main{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 22px) 16px calc(env(safe-area-inset-bottom,0px) + 40px)}
+h1,h2,h3{font-family:"Times New Roman",Times,serif;margin:0;line-height:1.15;color:var(--navy)}
+.dept{color:var(--goldText);font-size:14.5px}
+.dot{width:9px;height:9px;border-radius:50%;background:#1E7A46;display:inline-block;margin-inline-end:6px;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+h1{font-size:34px;margin-top:6px}
+.at{color:var(--mut);font-size:14px;margin-top:4px}
+.hero{margin-top:18px;background:var(--navy);color:#fff;border-radius:22px;padding:18px 20px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset-inline-start:-40px;bottom:-60px;width:180px;height:180px;border-radius:50%;border:24px solid rgba(233,201,143,.10)}
+.hero .k{color:var(--gold2);font-size:14px}
+.hero h2{color:#fff;font-size:26px;margin:4px 0 2px}
+.hero .w{color:#cfd9e8;font-size:15.5px}
+.hero .n{display:flex;align-items:baseline;gap:8px;margin-top:10px}
+.hero .n b{font-size:56px;line-height:1;color:var(--gold2);font-variant-numeric:tabular-nums}
+.hero .n span{color:#cfd9e8;font-size:16px}
+.hero .tg{display:inline-block;margin-top:10px;font-size:13px;border:1px solid rgba(233,201,143,.5);color:var(--gold2);border-radius:99px;padding:1px 12px}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.kp div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.kp b{display:block;font-size:28px;color:var(--navy);line-height:1.1}
+.kp span{color:var(--mut);font-size:13.5px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:28px 0 10px}
+.sec h2{font-size:21px}.sec span{color:var(--mut);font-size:14px;text-align:left}
+.rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.mo{flex:0 0 156px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;border-top:4px solid var(--gold)}
+.mo.past{opacity:.5;border-top-color:#B8C9DD}
+.mo .m{color:var(--goldText);font-size:14px}
+.mo b{display:block;color:var(--navy);font-size:16.5px;line-height:1.3;margin:4px 0}
+.mo span{display:block;color:var(--mut);font-size:13.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px}
+.map svg{display:block;width:100%;height:auto;direction:ltr;border-radius:14px;background:#F3F7FB}
 .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-out infinite}.pulse.d2{animation-delay:1.1s}
-.blinkdot{animation:blink 1.4s ease-in-out infinite}
-@keyframes pulse{0%{transform:scale(.4);opacity:.95}100%{transform:scale(3.2);opacity:0}}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+@keyframes pulse{0%{transform:scale(.4);opacity:.95}100%{transform:scale(3);opacity:0}}
 .lbl{font-family:"Times New Roman",Times,serif;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
-.tlw{overflow-x:auto;padding-bottom:6px}
-.tlg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));min-width:980px;margin-top:14px}
-.tq{grid-column:span 3;text-align:center;color:#14284B;font-size:14.5px;font-weight:700;padding:4px 0 8px;margin-inline:4px;border-bottom:2px solid var(--gold)}
-.mc{display:flex;flex-direction:column;gap:8px;padding:0 5px 10px;border-inline-start:1px dashed #E2D7C2}
-.mh{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--mut);font-size:13.5px;padding:12px 0 4px}
-.mh::before{content:"";position:absolute;top:18px;left:-5px;right:-5px;height:2px;background:#B8C9DD}
-.mh i{position:relative;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #93B4DA}
-.mh i.on{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 4px rgba(176,141,87,.22)}
-.ch{background:#fff;border:1px solid var(--edge);border-radius:12px;padding:7px 8px;text-align:center}
-.ch b{display:block;color:#14284B;font-size:13.5px;line-height:1.3}.ch span{display:block;color:var(--mut);font-size:12px;line-height:1.35}
-.tlu{margin-top:12px;color:var(--mut);font-size:14.5px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.tlu b{color:var(--gold2)}.tlu span{background:#fff;border:1px solid var(--edge);border-radius:99px;padding:2px 12px;color:var(--txt)}
-@media(max-width:760px){.tlg{grid-template-columns:1fr;min-width:0}.tq{display:none}.mc{flex-direction:row;flex-wrap:wrap;align-items:flex-start;border-inline-start:0;border-bottom:1px dashed #E2D7C2;padding:8px 0}.mc.e{display:none}.mh{flex-direction:row;width:90px;padding:6px 0}.mh::before{display:none}.ch{text-align:start;flex:1 1 180px}}
-.rk{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.rk span{border:1px solid var(--edge);background:var(--glass);border-radius:14px;padding:8px 14px;color:var(--mut);font-size:14.5px}.rk b{color:#14284B;font-size:22px;margin-inline-end:6px}
-.lanes{margin-top:12px;display:grid;gap:10px}
-.lane{display:grid;grid-template-columns:210px minmax(0,1fr);gap:10px;align-items:start;border:1px solid var(--edge);border-radius:16px;padding:10px 14px;background:var(--glass)}
-.lane h3{margin:4px 0;color:var(--gold2);font-size:15.5px}
-.cs2{display:flex;flex-wrap:wrap;gap:8px}
-.c2{border:1px solid rgba(255,207,92,.35);background:rgba(255,207,92,.06);border-radius:12px;padding:5px 11px;font-size:14px}.c2 b{color:var(--gold)}.c2 span{color:var(--mut);margin-inline-start:6px}
-@media(max-width:640px){.lane{grid-template-columns:1fr;gap:4px}}
-.jr{position:relative;margin-top:16px;padding-inline-start:30px}
-.jr::before{content:"";position:absolute;inset-inline-start:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(#B08D57,#2B5F96)}
-.st{position:relative;padding:12px 16px;margin-bottom:12px;border:1px solid var(--edge);border-radius:16px;background:var(--glass)}
-.st::before{content:"";position:absolute;inset-inline-start:-27px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(176,141,87,.22)}
+.hint{color:var(--mut);font-size:14px;margin:10px 2px 0}
+.bl{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.bl button{font:inherit;font-size:15px;min-height:44px;padding:4px 16px;border-radius:99px;border:1px solid var(--gold);background:#fff;color:var(--navy);cursor:pointer}
+.bl button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.bl button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.bc{margin-top:10px;border:1px solid var(--gold);border-radius:16px;padding:12px 14px;background:#FBF8F2}
+.bc h3{font-size:19px}.bc .ar{color:var(--mut);font-size:14.5px}
+.bc ul{list-style:none;margin:6px 0 0;padding:0}.bc li{padding:6px 0;border-top:1px solid #EFE7D8}.bc li b{color:var(--navy)}.bc li span{color:var(--mut)}
+.jr{position:relative;padding-inline-start:28px}
+.jr::before{content:"";position:absolute;inset-inline-start:8px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--gold),var(--blue))}
+.st{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 16px;margin-bottom:10px}
+.st::before{content:"";position:absolute;inset-inline-start:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(176,141,87,.22)}
 .st.past{opacity:.55}.st.past::before{background:#B8C9DD;box-shadow:none}
 .st.nx{border:2px solid var(--gold)}
-.st .d{color:var(--cyan);font-size:15px}
-.st h3{color:#14284B;font-size:19px;margin:2px 0 4px}
-.st .p{color:var(--mut);font-size:15px}
-.tg{display:inline-block;font-size:12.5px;border:1px solid #93B4DA;background:#EEF3F9;color:#2B5F96;border-radius:99px;padding:0 10px;margin-top:6px}
-.nxb{display:inline-block;font-size:12.5px;background:#14284B;color:#fff;border-radius:99px;padding:0 10px;margin-inline-start:8px;font-weight:700}
-.bl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.bl button{font:inherit;font-size:15px;min-height:44px;padding:4px 16px;border-radius:99px;border:1px solid var(--gold);background:#fff;color:#14284B;cursor:pointer}
-.bl button[aria-pressed=true]{background:#14284B;color:#fff;border-color:#14284B}
-.bl button:focus-visible{outline:2px solid #2B5F96;outline-offset:2px}
-.bc{margin-top:12px;border:1px solid var(--gold);border-radius:16px;padding:12px 16px;background:var(--glass)}
-.bc h3{color:#14284B;font-size:19px;margin:0}.bc .ar{color:var(--mut);font-size:15px}
-.bc ul{list-style:none;margin:8px 0 0;padding:0}.bc li{padding:6px 0;border-top:1px solid #EFE7D8}.bc li b{color:var(--gold2)}.bc li span{color:var(--mut)}
-.hint{color:var(--mut);font-size:14px;margin-top:12px}
-footer{color:var(--mut);font-size:13.5px;margin-top:34px}
+.st .d{color:var(--blue);font-size:14.5px}
+.st h3{font-size:18.5px;margin:2px 0}
+.st .p{color:var(--mut);font-size:14.5px}
+.st .tr{display:inline-block;font-size:12.5px;background:#EEF3F9;color:var(--blue);border-radius:99px;padding:0 10px;margin-top:6px}
+.nxb{display:inline-block;font-size:12.5px;background:var(--navy);color:#fff;border-radius:99px;padding:0 10px;margin-inline-start:8px}
 .empty{color:var(--mut)}
+footer{color:var(--mut);font-size:13px;margin-top:28px;text-align:center}
+@media (min-width:700px){h1{font-size:40px}.hero h2{font-size:30px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
 </style>
 </head>
 <body>
 <main>
-  <div class="kick"><i></i>وزارة الداخلية · قسم المنظمات الأممية</div>
+  <div class="dept">وزارة الداخلية · قسم المنظمات الأممية</div>
   <h1>المحافل المعتمدة 2027</h1>
-  <div class="sync"><span class="live"></span><span>تتحدث تلقائياً مع كل اعتماد</span><span id="at"></span></div>
-  <p class="lead" id="lead">جارٍ التحميل…</p>
-  <div class="map"><svg id="map" role="img" aria-label="خريطة المحافل المعتمدة لعام 2027"></svg></div>
-  <p class="hint">اضغط على اسم الجهاز لعرض محافله المعتمدة وموقعها على الخريطة.</p>
-  <div class="bl" id="bl"></div>
-  <div class="bc" id="bc" aria-live="polite" hidden></div>
-  <h2>الخط الزمني</h2>
-  <div class="tlw"><div id="tl"></div></div>
-  <div class="rk" id="rk"></div>
-  <h2>الرود ماب</h2>
+  <div class="at"><span class="dot"></span><span id="at">يتحدث تلقائياً مع كل اعتماد</span></div>
+
+  <section class="hero" id="hero" aria-live="polite"><div class="k">جارٍ التحميل…</div></section>
+
+  <div class="kp" id="kp"></div>
+
+  <div class="sec"><h2>شهراً بشهر</h2><span>اسحب للجانب</span></div>
+  <div class="rail" id="rail"></div>
+
+  <div class="sec"><h2>أين نكون</h2><span id="cities"></span></div>
+  <div class="card map"><svg id="map" role="img" aria-label="خريطة المحافل المعتمدة لعام 2027"></svg>
+    <p class="hint">اضغط على اسم الجهاز لعرض محافله المعتمدة.</p>
+    <div class="bl" id="bl"></div>
+    <div class="bc" id="bc" aria-live="polite" hidden></div>
+  </div>
+
+  <div class="sec"><h2>الرود ماب</h2><span id="cnt"></span></div>
   <div class="jr" id="jr"></div>
+
   <footer>حدود الدول على الخريطة توضيحية.</footer>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
@@ -97,17 +103,18 @@ footer{color:var(--mut);font-size:13.5px;margin-top:34px}
 <script>
 {
 const MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
-const CITY={"أبوظبي":[24.45,54.38],"دبي":[25.2,55.27],"نيويورك":[40.75,-73.97],"فيينا":[48.21,16.37],"جنيف":[46.2,6.14],"نيروبي":[-1.29,36.82],"أديس أبابا":[9.03,38.74],"جاكرتا":[-6.2,106.85],"سنداي":[38.27,140.87],"طوكيو":[35.68,139.69],"تورينو":[45.07,7.69],"روما":[41.9,12.5],"باريس":[48.86,2.35],"لندن":[51.5,-0.12],"برلين":[52.52,13.4],"بروكسل":[50.85,4.35],"لاهاي":[52.08,4.3],"مدريد":[40.42,-3.7],"باكو":[40.41,49.87],"طشقند":[41.3,69.24],"سمرقند":[39.65,66.96],"الدوحة":[25.29,51.53],"الرياض":[24.71,46.68],"القاهرة":[30.04,31.24],"بانكوك":[13.75,100.5],"سنغافورة":[1.35,103.82],"سيول":[37.57,126.98],"بكين":[39.9,116.4],"نيودلهي":[28.61,77.21],"ليون":[45.76,4.84],"واشنطن":[38.9,-77.04],"أديلايد":[-34.93,138.6],"برازيليا":[-15.79,-47.88],"بيليم":[-1.46,-48.5]};
+const CITY={"أبوظبي":[24.45,54.38],"دبي":[25.2,55.27],"نيويورك":[40.75,-73.97],"فيينا":[48.21,16.37],"جنيف":[46.2,6.14],"نيروبي":[-1.29,36.82],"أديس أبابا":[9.03,38.74],"جاكرتا":[-6.2,106.85],"سنداي":[38.27,140.87],"طوكيو":[35.68,139.69],"تورينو":[45.07,7.69],"روما":[41.9,12.5],"باريس":[48.86,2.35],"لندن":[51.5,-0.12],"برلين":[52.52,13.4],"بروكسل":[50.85,4.35],"لاهاي":[52.08,4.3],"مدريد":[40.42,-3.7],"باكو":[40.41,49.87],"طشقند":[41.3,69.24],"الدوحة":[25.29,51.53],"الرياض":[24.71,46.68],"القاهرة":[30.04,31.24],"بانكوك":[13.75,100.5],"سنغافورة":[1.35,103.82],"سيول":[37.57,126.98],"بكين":[39.9,116.4],"نيودلهي":[28.61,77.21],"ليون":[45.76,4.84],"واشنطن":[38.9,-77.04]};
+const BAR={"UN Women":"هيئة الأمم المتحدة للمرأة","ECOSOC":"المجلس الاقتصادي والاجتماعي","DPO":"إدارة عمليات السلام","UNODC":"مكتب الأمم المتحدة المعني بالمخدرات والجريمة","UNEP":"برنامج الأمم المتحدة للبيئة","UNFCCC":"اتفاقية الأمم المتحدة الإطارية بشأن تغير المناخ","UNIDIR":"معهد الأمم المتحدة لبحوث نزع السلاح","ITU":"الاتحاد الدولي للاتصالات","UNDRR":"مكتب الأمم المتحدة للحد من مخاطر الكوارث","UNICRI":"معهد الأمم المتحدة الأقاليمي لبحوث الجريمة والعدالة","UNOCT":"مكتب الأمم المتحدة لمكافحة الإرهاب","UNICEF":"منظمة الأمم المتحدة للطفولة","IOM":"المنظمة الدولية للهجرة","INTERPOL":"الإنتربول","شعبة الشرطة":"شعبة شرطة الأمم المتحدة"};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const okD=s=>/^\d{4}-\d{2}-\d{2}$/.test(String(s||""));
 const T=s=>Date.parse(s+"T00:00:00Z");
 const city=e=>String(e.place||"").split("·")[0].trim();
 const posOf=e=>{const la=parseFloat(e.lat),lo=parseFloat(e.lon);if(!isNaN(la)&&!isNaN(lo))return [la,lo];return CITY[city(e)]||null};
 const when=e=>okD(e.start)?String(e.period||"").replace(" 2027",""):"قيد التأكيد";
-let EV=[],world=null;
-const BAR={"UN Women":"هيئة الأمم المتحدة للمرأة","ECOSOC":"المجلس الاقتصادي والاجتماعي","DPO":"إدارة عمليات السلام","UNODC":"مكتب الأمم المتحدة المعني بالمخدرات والجريمة","UNEP":"برنامج الأمم المتحدة للبيئة","UNFCCC":"اتفاقية الأمم المتحدة الإطارية بشأن تغير المناخ","UNIDIR":"معهد الأمم المتحدة لبحوث نزع السلاح","ITU":"الاتحاد الدولي للاتصالات","UNDRR":"مكتب الأمم المتحدة للحد من مخاطر الكوارث","UNICRI":"معهد الأمم المتحدة الأقاليمي لبحوث الجريمة والعدالة","UNOCT":"مكتب الأمم المتحدة لمكافحة الإرهاب","UNICEF":"منظمة الأمم المتحدة للطفولة","IOM":"المنظمة الدولية للهجرة","INTERPOL":"الإنتربول","شعبة الشرطة":"شعبة شرطة الأمم المتحدة"};
 const bodiesOf=e=>String(e.place||"").split("·").slice(1).join("·").split(/[\/+،,]|\s+و(?=ال)/).map(x=>x.trim()).filter(x=>x&&!/وزارة|حكومة|الخارجية/.test(x));
-let SEL="";
+const days=e=>Math.max(0,Math.ceil((T(e.start)-Date.now())/864e5));
+let EV=[],world=null,SEL="";
+
 function bodies(){
   const B=[...new Set(EV.flatMap(bodiesOf))];if(SEL&&!B.includes(SEL))SEL="";
   document.getElementById("bl").innerHTML=B.map(b=>`<button type="button" data-b="${esc(b)}" aria-pressed="${b===SEL}">${esc(b)}</button>`).join("");
@@ -118,47 +125,37 @@ function bodies(){
 }
 document.getElementById("bl").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;SEL=SEL===b.dataset.b?"":b.dataset.b;bodies();draw()});
 
-
 function draw(){
-  const svg=document.getElementById("map");if(!world||!window.d3||!window.topojson){return}
-  const W=Math.max(300,svg.clientWidth||1000),sm=W<620,H=Math.round(W*(sm?0.56:0.44));
+  const svg=document.getElementById("map");if(!world||!window.d3||!window.topojson)return;
+  const W=Math.max(280,svg.clientWidth||600),H=Math.round(W*0.56);
   const feats=topojson.feature(world,world.objects.countries).features.filter(f=>f.properties.name!=="Antarctica");
-  const proj=d3.geoNaturalEarth1().fitExtent([[8,8],[W-8,H-8]],{type:"FeatureCollection",features:feats}),path=d3.geoPath(proj);
+  const proj=d3.geoNaturalEarth1().fitExtent([[6,6],[W-6,H-6]],{type:"FeatureCollection",features:feats}),path=d3.geoPath(proj);
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
-  let s=`<defs><radialGradient id="sea" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#F7FAFD"/><stop offset="1" stop-color="#EAF1F8"/></radialGradient></defs>`;
-  s+=`<path d="${path({type:"Sphere"})}" fill="url(#sea)" stroke="#D9E3EE"/><path d="${path(d3.geoGraticule10())}" fill="none" stroke="#E3EAF2"/>`;
-  s+=feats.map(f=>`<path d="${path(f)}" fill="#B7CBE1" stroke="#fff" stroke-width=".5"/>`).join("");
+  let s=`<path d="${path({type:"Sphere"})}" fill="#EEF3F9" stroke="#D9E3EE"/>`+feats.map(f=>`<path d="${path(f)}" fill="#B7CBE1" stroke="#fff" stroke-width=".5"/>`).join("");
   const G={};EV.forEach(e=>{const p=posOf(e);if(!p)return;const k=p.join(",");(G[k]=G[k]||{at:p,c:city(e),list:[]}).list.push(e)});
-  const fs=sm?10:14;
   Object.values(G).forEach(g=>{
-    const [x,y]=proj([g.at[1],g.at[0]]);
-    const hit=!SEL||g.list.some(e=>bodiesOf(e).includes(SEL));
-    if(!hit){s+=`<circle cx="${x}" cy="${y}" r="${sm?5:7}" fill="#B08D57" opacity=".3"/>`;return}
-    s+=`<circle class="pulse" cx="${x}" cy="${y}" r="9" fill="none" stroke="#B08D57" stroke-width="2.5"/><circle class="pulse d2" cx="${x}" cy="${y}" r="9" fill="none" stroke="#B08D57" stroke-width="2"/><circle class="blinkdot" cx="${x}" cy="${y}" r="${sm?6:9}" fill="#B08D57" stroke="#fff" stroke-width="2"/>`;
-    if(sm){s+=`<text class="lbl" direction="rtl" x="${x.toFixed(1)}" y="${(y-16).toFixed(1)}" font-size="13" text-anchor="middle" fill="#14284B">${esc(g.c+" · "+g.list.length)}</text>`;return}
-    const a=x>W*0.5?"end":"start",lx=x+(a==="start"?18:-18);
-    const lines=[g.c,...g.list.map(e=>"\u2068"+e.short+"\u2069 · \u2068"+when(e)+"\u2069")];
-    const y0=Math.max(fs+8,y-(lines.length-1)*fs*0.65);
-    s+=`<text class="lbl" direction="rtl" x="${lx.toFixed(1)}" y="${y0.toFixed(1)}" font-size="${fs}" text-anchor="${a==="start"?"end":"start"}">`+lines.map((t,i)=>`<tspan x="${lx.toFixed(1)}" dy="${i?fs*1.3:0}" fill="${i?"#8A6A3A":"#14284B"}" ${i?"":'font-weight="700"'}>${esc(t)}</tspan>`).join("")+`</text>`;
+    const [x,y]=proj([g.at[1],g.at[0]]),hit=!SEL||g.list.some(e=>bodiesOf(e).includes(SEL));
+    if(!hit){s+=`<circle cx="${x}" cy="${y}" r="5" fill="#B08D57" opacity=".3"/>`;return}
+    s+=`<circle class="pulse" cx="${x}" cy="${y}" r="8" fill="none" stroke="#B08D57" stroke-width="2.5"/><circle class="pulse d2" cx="${x}" cy="${y}" r="8" fill="none" stroke="#B08D57" stroke-width="2"/><circle cx="${x}" cy="${y}" r="6.5" fill="#B08D57" stroke="#fff" stroke-width="2"/>`;
+    s+=`<text class="lbl" direction="rtl" x="${x.toFixed(1)}" y="${(y-14).toFixed(1)}" font-size="13" text-anchor="middle" fill="#14284B">${esc(g.c+" · "+g.list.length)}</text>`;
   });
   svg.innerHTML=s;
 }
 
 function render(){
-  const A=EV;
-  document.getElementById("lead").textContent=A.length?`${A.length} محافل معتمدة. النقاط النابضة على الخريطة مواقعها، والخط تحتها ترتيبها شهراً بشهر.`:"لا محافل معتمدة بعد.";
-  const D=A.filter(e=>okD(e.start)&&e.start.startsWith("2027")),U=A.filter(e=>!D.includes(e));
-  const M=Array.from({length:12},()=>[]);D.forEach(e=>M[+e.start.slice(5,7)-1].push(e));
-  const chip=e=>`<div class="ch"><b>${esc(e.short)}</b><span>${esc(when(e))}</span><span>${esc(city(e))}</span></div>`;
-  document.getElementById("tl").innerHTML=`<div class="tlg">`+["الربع الأول","الربع الثاني","الربع الثالث","الربع الرابع"].map(q=>`<div class="tq">${q}</div>`).join("")+MONTHS.map((m,i)=>`<div class="mc${M[i].length?"":" e"}"><div class="mh"><i class="${M[i].length?"on":""}"></i>${m}</div>${M[i].map(chip).join("")}</div>`).join("")+`</div>`+(U.length?`<div class="tlu"><b>طوال العام أو بلا موعد مؤكد:</b> ${U.map(e=>`<span>${esc(e.short)}</span>`).join("")}</div>`:"");
-  const now=Date.now(),fut=D.filter(e=>T(okD(e.end)?e.end:e.start)>=now),nx=fut[0];
-  const tr=[...new Set(A.map(e=>e.track).filter(Boolean))];
-  document.getElementById("rk").innerHTML=`<span><b>${A.length}</b>محافل معتمدة</span><span><b>${A.filter(e=>e.prio==="قصوى").length}</b>بأولوية قصوى</span><span><b>${tr.length}</b>مسارات</span>`+(nx?`<span><b>${Math.max(0,Math.ceil((T(nx.start)-now)/864e5))}</b>يوماً على أقرب محفل: ${esc(nx.short)}</span>`:"");
+  const A=EV,now=Date.now();
+  const D=A.filter(e=>okD(e.start)),U=A.filter(e=>!okD(e.start));
+  const fut=D.filter(e=>T(okD(e.end)?e.end:e.start)>=now),nx=fut[0];
+  const cs=[...new Set(A.map(city).filter(Boolean))];
+  document.getElementById("hero").innerHTML=nx?`<div class="k">القادم</div><h2>${esc(nx.short)}</h2><div class="w">${esc(when(nx))} · ${esc(city(nx))}</div><div class="n"><b>${days(nx)}</b><span>يوماً</span></div>${nx.track?`<span class="tg">${esc(nx.track)}</span>`:""}`:`<div class="k">لا محافل قادمة بمواعيد مؤكدة</div><h2>${A.length} محافل معتمدة</h2>`;
+  document.getElementById("kp").innerHTML=`<div><b>${A.length}</b><span>محافل معتمدة</span></div><div><b>${A.filter(e=>e.prio==="قصوى").length}</b><span>أولوية قصوى</span></div><div><b>${cs.length}</b><span>مدن</span></div>`;
+  document.getElementById("rail").innerHTML=(D.map(e=>{const past=T(okD(e.end)?e.end:e.start)<now;return `<div class="mo${past?" past":""}"><div class="m">${MONTHS[+e.start.slice(5,7)-1]}</div><b>${esc(e.short)}</b><span>${esc(when(e))}</span><span>${esc(city(e))}</span></div>`}).join("")+U.map(e=>`<div class="mo"><div class="m">قيد التأكيد</div><b>${esc(e.short)}</b><span>${esc(city(e))}</span></div>`).join(""))||'<p class="empty">لا محافل معتمدة بعد.</p>';
+  document.getElementById("cities").textContent=cs.join(" · ");
+  document.getElementById("cnt").textContent=A.length?`${A.length} محافل`:"";
   const sorted=A.slice().sort((a,b)=>String(a.start||"9999").localeCompare(String(b.start||"9999")));
-  document.getElementById("jr").innerHTML=sorted.map(e=>{const past=okD(e.start)&&T(okD(e.end)?e.end:e.start)<now,isNx=nx&&e===nx,org=String(e.place||"").split("·").slice(1).join("·").trim();
-    return `<div class="st${past?" past":""}${isNx?" nx":""}"><div class="d">${esc(okD(e.start)?String(e.period||"").replace(" 2027",""):"قيد التأكيد")}${isNx?`<span class="nxb">القادم · بعد ${Math.max(0,Math.ceil((T(e.start)-now)/864e5))} يوماً</span>`:""}</div><h3>${esc(e.short)}</h3><div class="p">${esc(city(e))}${org?" · "+esc(org):""}</div>${e.track?`<span class="tg">${esc(e.track)}</span>`:""}</div>`}).join("")||'<p class="empty">لا محافل معتمدة بعد.</p>';
-  bodies();
-  draw();
+  document.getElementById("jr").innerHTML=sorted.map(e=>{const past=okD(e.start)&&T(okD(e.end)?e.end:e.start)<now,isNx=nx&&e===nx,org=bodiesOf(e).join(" / ");
+    return `<div class="st${past?" past":""}${isNx?" nx":""}"><div class="d">${esc(when(e))}${isNx?`<span class="nxb">القادم · بعد ${days(e)} يوماً</span>`:""}</div><h3>${esc(e.short)}</h3><div class="p">${esc(city(e))}${org?" · "+esc(org):""}</div>${e.track?`<span class="tr">${esc(e.track)}</span>`:""}</div>`}).join("")||'<p class="empty">لا محافل معتمدة بعد.</p>';
+  bodies();draw();
 }
 
 let last="";
@@ -167,14 +164,11 @@ async function load(){
     const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;
     const j=await r.json(),sig=JSON.stringify(j);if(sig===last)return;last=sig;
     EV=(j.events||[]).slice().sort((a,b)=>String(a.start||"9999").localeCompare(String(b.start||"9999")));
-    if(j.updated){const t=new Date(j.updated);if(!isNaN(t))document.getElementById("at").textContent="· آخر تحديث "+t.toLocaleString("ar-AE",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"})}
+    if(j.updated){const t=new Date(j.updated);if(!isNaN(t))document.getElementById("at").textContent="آخر تحديث "+t.toLocaleString("ar-AE",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"})}
     render();
   }catch(_){}
 }
-(async()=>{
-  for(const u of ["https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json"]){try{const r=await fetch(u);if(r.ok){world=await r.json();break}}catch(_){}}
-  draw();
-})();
+(async()=>{try{const r=await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json");if(r.ok)world=await r.json()}catch(_){}draw()})();
 load();
 setInterval(load,5*60*1000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});

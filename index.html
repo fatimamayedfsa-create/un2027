@@ -6,161 +6,213 @@
 <title>المحافل المعتمدة 2027</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="المحافل 2027">
-<meta name="theme-color" content="#F3EEE3">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F3EEE3'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2314284B' stroke-width='3'/%3E%3Ccircle cx='38' cy='29' r='5' fill='%239A7543'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#06080F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2306080F'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%2322355A' stroke='%23C6A46A' stroke-width='2'/%3E%3Ccircle cx='38' cy='29' r='4' fill='%23E9C98F'/%3E%3C/svg%3E">
 <style>
-:root{--paper:#F3EEE3;--sheet:#FBF8F2;--ink:#1B1A17;--ink2:#4A463E;--mut:#7A7263;--gold:#9A7543;--navy:#14284B;--rule:#CFC5B2;--hair:#E2D9C8}
+:root{--bg:#06080F;--txt:#EDE6D6;--mut:#9A9283;--gold:#C6A46A;--gold2:#E3C48D;--line:rgba(237,230,214,.13);--navy:#22355A;--navy2:#283E66;--paper:#FBF8F2;--ink:#14284B;--earthW:46vw}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Times New Roman",Times,serif;-webkit-text-size-adjust:100%}
-main{max-width:980px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 26px) max(20px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 40px) max(20px,env(safe-area-inset-left,0px))}
-header.mast{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--ink);padding-bottom:8px;font-size:15px}
-header.mast span{color:var(--mut);font-size:14px}
-h1{font-weight:400;font-size:clamp(34px,6vw,54px);line-height:1.05;letter-spacing:-.01em;margin:22px 0 6px}
-.sub{color:var(--ink2);font-size:17px;margin:0}
-.next{display:grid;grid-template-columns:auto 1fr;gap:4px 22px;align-items:end;margin-top:26px;padding:18px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.next .num{font-size:clamp(56px,11vw,88px);line-height:.9;color:var(--navy);font-variant-numeric:tabular-nums;grid-row:span 2}
-.next .num small{display:block;font-size:15px;color:var(--mut);margin-top:6px}
-.next .k{color:var(--gold);font-size:14px}
-.next h2{font-weight:400;font-size:26px;margin:0;line-height:1.2}
-.next .w{color:var(--ink2);font-size:16px;grid-column:2}
-.facts{display:flex;gap:0;margin-top:14px;font-size:15px;color:var(--mut)}
-.facts div{padding:0 16px;border-inline-start:1px solid var(--rule)}.facts div:first-child{padding-inline-start:0;border:0}
-.facts b{display:block;font-weight:400;font-size:26px;color:var(--ink);line-height:1.1}
-section{margin-top:38px}
-section>h3{font-weight:400;font-size:22px;margin:0 0 2px}
-section>p.note{color:var(--mut);font-size:14.5px;margin:0 0 10px}
-.mapw{background:var(--sheet);border-top:1px solid var(--gold);padding:10px 8px 6px}
-#map{display:block;width:100%;height:auto;direction:ltr}
-#map text{font-family:"Times New Roman",Times,serif}
-.bl{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:12px}
-.bl button{font:inherit;font-size:16px;background:none;border:0;border-bottom:1px solid transparent;color:var(--ink2);padding:4px 0;min-height:40px;cursor:pointer}
-.bl button[aria-pressed="true"]{color:var(--navy);border-bottom-color:var(--gold)}
-.bl button:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
-.bc{background:var(--sheet);border-top:1px solid var(--navy);padding:12px 16px;margin-top:10px}
-.bc h4{font-weight:400;font-size:21px;margin:0;color:var(--navy)}.bc .ar{color:var(--mut);font-size:15px}
-.bc ul{list-style:none;margin:8px 0 0;padding:0}.bc li{padding:6px 0;border-top:1px solid var(--hair)}.bc li span{color:var(--mut)}
-.year{border-top:1px solid var(--ink)}
-.mo{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--hair)}
-.mo.q{border-top:1px solid var(--rule)}
-.mo .mn{font-size:16px;color:var(--ink);padding-top:2px}
-.mo.e .mn{color:#B5AC9B}
-.mo.now .mn::after{content:" · الآن";color:var(--gold);font-size:13px}
-.mo .ev{display:flex;flex-direction:column;gap:8px}
-.it{background:var(--sheet);border-inline-start:2px solid var(--gold);padding:8px 12px}
-.it.top{border-inline-start-color:var(--navy)}
-.it b{font-weight:400;font-size:18px;display:block;line-height:1.3}
-.it span{color:var(--mut);font-size:14.5px}
-.it.past{opacity:.5}
-.it.nx{background:#fff;box-shadow:0 0 0 1px var(--gold) inset}
-.und{margin-top:12px;font-size:15px;color:var(--ink2)}
-.foot{margin-top:34px;font-size:13px;color:var(--mut);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:10px}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:17.5px/1.65 "Times New Roman",Times,serif;-webkit-text-size-adjust:100%;overflow-x:clip}
+button{font:inherit}
+#earth{direction:ltr;position:fixed;top:0;left:0;width:var(--earthW);height:100vh;height:100svh;z-index:0;background:radial-gradient(70% 60% at 50% 50%,#0d1426 0,#06080F 70%);overflow:hidden}
+#earth canvas{display:block;outline:none}
+#cap{position:fixed;left:0;bottom:22px;width:var(--earthW);text-align:center;z-index:2;font-size:14px;color:#A89F8C;pointer-events:none}
+#cap b{color:#EDE6D6;font-weight:400}
+.elab{font:14px "Times New Roman",Times,serif;color:rgba(237,230,214,.85);white-space:nowrap;text-shadow:0 1px 3px #000,0 0 8px rgba(0,0,0,.6);pointer-events:none;direction:rtl}
+.elab.hot,.elab.home{color:#E9C98F}.elab.hot{font-size:16px}
+body.noearth{--earthW:0px}body.noearth #earth,body.noearth #cap{display:none}
+main{position:relative;z-index:1;margin-left:var(--earthW);min-height:100vh}
+.plan{position:sticky;top:0;z-index:20;background:rgba(6,8,15,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top,0px) + 6px) clamp(20px,4vw,64px) 6px;display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.plan b{font-weight:400;white-space:nowrap;margin-inline-end:8px}
+.plan a{white-space:nowrap;color:var(--mut);text-decoration:none;padding:6px 10px;min-height:40px;display:inline-flex;align-items:center}
+.plan a.on{color:#EDE6D6;box-shadow:inset 0 -1px 0 var(--gold)}
+.band{padding:clamp(34px,5vw,70px) clamp(20px,4vw,64px)}
+.in{max-width:780px}
+.kick{color:var(--gold);font-size:14.5px}
+h1,h2{font-weight:400;margin:6px 0 0;line-height:1.08;letter-spacing:-.005em}
+h1{font-size:clamp(38px,4.6vw,60px)}h2{font-size:clamp(28px,3vw,40px)}
+.lead{color:#CFC7B6;font-size:18px;margin:10px 0 0}
+.upd{color:var(--mut);font-size:14px;margin-top:10px}
+.hero{min-height:88vh;min-height:88svh;display:flex;align-items:center}
+.next{margin-top:26px;max-width:520px;background:var(--navy);overflow:hidden}
+.next .t{background:var(--paper);color:var(--ink);padding:12px 18px;border-top:3px solid var(--gold);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.next .t b{font-weight:400;font-size:24px}.next .t span{color:#6B6457;font-size:14px}
+.next .b{padding:14px 18px;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.next .num{font-size:56px;line-height:1;color:#fff}.next .num small{font-size:15px;color:#B3BDCD;margin-inline-start:6px}
+.next .w{color:#D5DCE7}
+.facts{display:flex;margin-top:18px;color:var(--mut);font-size:15px}
+.facts div{padding:0 16px;border-inline-start:1px solid var(--line)}.facts div:first-child{padding-inline-start:0;border:0}
+.facts b{display:block;font-weight:400;font-size:28px;color:#EDE6D6;line-height:1.1}
+.mo{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;border-top:1px solid rgba(237,230,214,.08);padding:10px 0}
+.mo.q{border-top-color:rgba(198,164,106,.45)}
+.mo .mn{flex:none;width:92px;color:var(--mut);padding-top:6px;display:flex;gap:10px;align-items:center}
+.mo .mn i{width:8px;height:8px;border-radius:50%;border:1px solid rgba(237,230,214,.3)}
+.mo.has .mn{color:#EDE6D6}.mo.has .mn i{background:var(--gold);border-color:var(--gold)}
+.mo.e .mn{color:#5E584E}
+.mo.now .mn i{box-shadow:0 0 0 4px rgba(198,164,106,.25)}
+.ch{flex:0 1 260px;background:var(--navy);border-inline-start:3px solid var(--gold);padding:7px 12px;cursor:pointer;transition:background .2s}
+.ch.top{border-inline-start-color:#fff}
+.ch:hover,.ch:focus-visible{background:#2C4470;outline:none}
+.ch b{display:block;font-weight:400;font-size:16.5px;color:#fff;line-height:1.3}.ch span{font-size:13.5px;color:#B3BDCD}
+.ch.past{opacity:.45}
+.und{margin-top:12px;color:#CFC7B6;font-size:15px}
+.legend{color:var(--mut);font-size:14px;margin-top:6px}
+.stats{display:flex;flex-wrap:wrap;margin-top:16px}
+.stats span{border-inline-start:1px solid var(--line);padding:2px 14px;color:var(--mut);font-size:14.5px}.stats span:first-child{border:0;padding-inline-start:0}
+.stats b{display:block;font-weight:400;font-size:26px;color:#EDE6D6}
+.grp{margin-top:18px;background:var(--navy)}
+.grp>header{background:var(--paper);border-top:3px solid var(--gold);padding:12px 18px;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.grp>header h3{margin:0;font-weight:400;font-size:21px;color:var(--ink)}.grp>header span{color:#6B6457;font-size:14px;white-space:nowrap}
+details{border-top:1px solid rgba(238,241,246,.12)}
+details:first-of-type{border-top:0}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:12px 18px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:rgba(238,241,246,.05)}
+summary:focus-visible{outline:1px solid var(--gold2);outline-offset:-2px}
+summary .nm{color:#EEF1F6;font-size:16.5px}summary .nm small{display:block;color:#B3BDCD;font-size:14px}
+summary .when{color:#A9C4E6;font-size:14px;text-align:end;white-space:nowrap}
+.tag{display:inline-block;font-size:12.5px;padding:0 8px;margin-inline-start:6px;border-radius:2px}
+.k-pos{color:#1F4D2E;background:#D7EAD9}.k-ctx{color:#1E3A5F;background:#DCE6F2}.k-neg{color:#7A2E1C;background:#F3DCD3}
+.dt{padding:2px 18px 16px;display:grid;gap:12px}
+.dt .lab{display:block;color:var(--gold2);font-size:14px}
+.dt p{margin:2px 0 0;color:#EEF1F6;font-size:15.5px}
+.reply{border-inline-start:3px solid #8CC79C;padding-inline-start:12px;background:rgba(127,179,138,.12);padding-block:6px}.reply .lab{color:#A8DDB5}
+.dt a{color:#A9C4E6}
+.filt{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px}
+.filt button{background:none;border:0;border-bottom:1px solid transparent;color:var(--mut);padding:4px 0;min-height:38px;cursor:pointer;font-size:15.5px}
+.filt button[aria-pressed="true"]{color:#EDE6D6;border-bottom-color:var(--gold)}
+.foot{color:var(--mut);font-size:13px;padding:0 clamp(20px,4vw,64px) 40px}
 .empty{color:var(--mut)}
-@media(max-width:560px){.next{grid-template-columns:1fr}.next .num{grid-row:auto}.next .w{grid-column:1}.mo{grid-template-columns:72px minmax(0,1fr)}h1{margin-top:16px}}
-@media print{body{background:#fff}.bl{display:none}}
+@media(max-width:999px){
+  :root{--earthW:100vw}
+  #earth{pointer-events:none}
+  #cap{display:none}
+  main{margin-left:0}
+  .band:not(.hero){background:rgba(6,8,15,.9)}
+  .hero{min-height:96svh;align-items:flex-end;padding-bottom:26px;background:linear-gradient(180deg,transparent 38%,rgba(6,8,15,.94) 82%)}
+  .elab{display:none}.elab.hot,.elab.home{display:block}
+  .foot{background:rgba(6,8,15,.9)}
+}
+@media(max-width:560px){.mo .mn{width:72px}.ch{flex-basis:100%}h1{font-size:38px}}
+@media (prefers-reduced-motion:reduce){.ch{transition:none}}
 </style>
 </head>
 <body>
+<div id="earth" aria-hidden="true"></div><div id="cap" aria-live="polite"></div>
 <main>
-<header class="mast"><span>وزارة الداخلية · قسم المنظمات الأممية</span><span id="at"></span></header>
-<h1>المحافل المعتمدة 2027</h1>
-<p class="sub">خارطة الطريق كما اعتمدها القسم، وتتحدث تلقائياً مع كل اعتماد.</p>
-<div class="next" id="next"></div>
-<div class="facts" id="kp"></div>
-
-<section aria-labelledby="h-map"><h3 id="h-map">أين نكون</h3><p class="note">الخطوط من أبوظبي إلى مدن المحافل. اختر جهازاً ليظهر محفله.</p>
-<div class="mapw"><svg id="map" role="img" aria-label="خريطة مدن المحافل المعتمدة"></svg></div>
-<div class="bl" id="bl"></div><div class="bc" id="bc" hidden></div></section>
-
-<section aria-labelledby="h-year"><h3 id="h-year">خارطة السنة: يناير – ديسمبر</h3><p class="note">كل محفل في شهره. الإطار الكحلي للأولوية القصوى.</p>
-<div class="year" id="year"></div><div class="und" id="und"></div></section>
-
-<div class="foot"><span>حدود الدول توضيحية · بيانات الحدود: Natural Earth</span><span id="cnt"></span></div>
+<nav class="plan" aria-label="أقسام الصفحة"><b>المحافل 2027</b><a href="#rm">خارطة الطريق</a><a href="#rp">التقارير الدولية</a></nav>
+<section class="band hero" id="top"><div class="in">
+  <div class="kick">وزارة الداخلية · قسم المنظمات الأممية</div>
+  <h1>المحافل المعتمدة 2027</h1>
+  <p class="lead">خارطة الطريق كما اعتمدها القسم، وما تقوله التقارير الدولية عن الدولة في اختصاص الوزارة.</p>
+  <div class="upd" id="at"></div>
+  <div class="next" id="next"></div>
+  <div class="facts" id="kp"></div>
+</div></section>
+<section class="band" id="rm"><div class="in">
+  <div class="kick">خارطة الطريق</div>
+  <h2>من يناير إلى ديسمبر 2027</h2>
+  <p class="legend">اضغط على أي محفل لتنتقل إليه الكرة. الإطار الأبيض للأولوية القصوى.</p>
+  <div id="year" style="margin-top:14px"></div><div class="und" id="und"></div>
+</div></section>
+<section class="band" id="rp"><div class="in">
+  <div class="kick">التقارير الدولية</div>
+  <h2>الدولة في التقارير الدولية</h2>
+  <p class="lead">تقارير الأمم المتحدة، وما يُطرح فيها أو تعتمده، وتقارير الدول، التي تذكر الإمارات في اختصاص الوزارة، ومعها سرديتنا والدليل.</p>
+  <div class="stats" id="mst"></div>
+  <div class="filt" id="mf"></div>
+  <div id="ml"></div>
+</div></section>
+<div class="foot">صور الأرض: NASA Blue Marble · تتحدث الصفحة تلقائياً</div>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script>
 {
 const MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 const CITY={"أبوظبي":[24.45,54.38],"دبي":[25.2,55.27],"نيويورك":[40.75,-73.97],"فيينا":[48.21,16.37],"جنيف":[46.2,6.14],"نيروبي":[-1.29,36.82],"أديس أبابا":[9.03,38.74],"جاكرتا":[-6.2,106.85],"سنداي":[38.27,140.87],"طوكيو":[35.68,139.69],"تورينو":[45.07,7.69],"روما":[41.9,12.5],"باريس":[48.86,2.35],"لندن":[51.5,-0.12],"برلين":[52.52,13.4],"بروكسل":[50.85,4.35],"لاهاي":[52.08,4.3],"مدريد":[40.42,-3.7],"باكو":[40.41,49.87],"طشقند":[41.3,69.24],"الدوحة":[25.29,51.53],"الرياض":[24.71,46.68],"القاهرة":[30.04,31.24],"بانكوك":[13.75,100.5],"سنغافورة":[1.35,103.82],"سيول":[37.57,126.98],"بكين":[39.9,116.4],"نيودلهي":[28.61,77.21],"ليون":[45.76,4.84],"واشنطن":[38.9,-77.04]};
-const BAR={"UN Women":"هيئة الأمم المتحدة للمرأة","ECOSOC":"المجلس الاقتصادي والاجتماعي","DPO":"إدارة عمليات السلام","UNODC":"مكتب الأمم المتحدة المعني بالمخدرات والجريمة","UNEP":"برنامج الأمم المتحدة للبيئة","UNFCCC":"اتفاقية الأمم المتحدة الإطارية بشأن تغير المناخ","UNIDIR":"معهد الأمم المتحدة لبحوث نزع السلاح","ITU":"الاتحاد الدولي للاتصالات","UNDRR":"مكتب الأمم المتحدة للحد من مخاطر الكوارث","UNICRI":"معهد الأمم المتحدة الأقاليمي لبحوث الجريمة والعدالة","UNOCT":"مكتب الأمم المتحدة لمكافحة الإرهاب","UNICEF":"منظمة الأمم المتحدة للطفولة","IOM":"المنظمة الدولية للهجرة","INTERPOL":"الإنتربول","شعبة الشرطة":"شعبة شرطة الأمم المتحدة"};
 const HOME=[24.45,54.38];
+const BODYCITY=[[/UNODC|المؤتمر الخامس عشر|فيينا/,"فيينا"],[/UNICRI|تورينو/,"تورينو"],[/ILO|OHCHR|الإجراءات الخاصة|مجلس حقوق الإنسان|جنيف|IOM|UNHCR/,"جنيف"],[/UNCT|في دولة الإمارات/,"أبوظبي"],[/INTERPOL|الإنتربول/,"ليون"],[/FATF/,"باريس"],[/الولايات المتحدة/,"واشنطن"],[/المملكة المتحدة|بريطانيا/,"لندن"],[/الاتحاد الأوروبي/,"بروكسل"],[/OIOS|UNOCT|UNPOL|شرطة الأمم المتحدة|مجلس الأمن|الأمين العام|UN Women|UNICEF|نيويورك/,"نيويورك"]];
+const EXTRA={"واشنطن":[38.9,-77.04],"ليون":[45.76,4.84],"بروكسل":[50.85,4.35],"تورينو":[45.07,7.69]};
+const at=c=>CITY[c]||EXTRA[c]||null;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const okD=s=>/^\d{4}-\d{2}-\d{2}$/.test(String(s||""));
 const T=s=>Date.parse(s+"T00:00:00Z");
 const city=e=>String(e.place||"").split("·")[0].trim();
-const posOf=e=>{const la=parseFloat(e.lat),lo=parseFloat(e.lon);if(!isNaN(la)&&!isNaN(lo))return [la,lo];return CITY[city(e)]||null};
+const posOf=e=>{const la=parseFloat(e.lat),lo=parseFloat(e.lon);if(!isNaN(la)&&!isNaN(lo))return [la,lo];return at(city(e))};
 const when=e=>okD(e.start)?String(e.period||"").replace(" 2027",""):"قيد التأكيد";
-const bodiesOf=e=>String(e.place||"").split("·").slice(1).join("·").split(/[\/+،,]|\s+و(?=ال)/).map(x=>x.trim()).filter(x=>x&&!/وزارة|حكومة|الخارجية/.test(x));
-const days=e=>Math.max(0,Math.ceil((T(e.start)-Date.now())/864e5));
+const orgOf=e=>String(e.place||"").split("·").slice(1).join("·").trim();
 const endT=e=>T(okD(e.end)?e.end:e.start);
-let EV=[],world=null,SEL="";
+const days=e=>Math.max(0,Math.ceil((T(e.start)-Date.now())/864e5));
+const bodyCity=b=>{for(const [re,c] of BODYCITY)if(re.test(b))return c;return null};
+const KCL={"إيجابي":"k-pos","سياقي":"k-ctx","انتقادي":"k-neg"};
+let EV=[],MEN=[],KF="";
 
-function bodies(){
-  const B=[...new Set(EV.flatMap(bodiesOf))];if(SEL&&!B.includes(SEL))SEL="";
-  document.getElementById("bl").innerHTML=B.map(b=>`<button type="button" data-b="${esc(b)}" aria-pressed="${b===SEL}">${esc(b)}</button>`).join("");
-  const bc=document.getElementById("bc");
-  if(!SEL){bc.hidden=true;bc.innerHTML="";return}
-  const L=EV.filter(e=>bodiesOf(e).includes(SEL));
-  bc.hidden=false;bc.innerHTML=`<h4>${esc(SEL)}</h4>${BAR[SEL]?`<div class="ar">${esc(BAR[SEL])}</div>`:""}<ul>${L.map(e=>`<li><bdi>${esc(e.short)}</bdi> <span>· <bdi>${esc(when(e))}</bdi> · ${esc(city(e))}</span></li>`).join("")}</ul>`;
+/* ---- earth ---- */
+let EG=null,MODE="rm",HOT="";
+const RM=()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(_){return false}};
+function groups(){
+  const G={};
+  if(MODE==="rp"){MEN.forEach(m=>{const c=bodyCity(String(m.body||""));const p=c&&at(c);if(!p)return;(G[c]=G[c]||{c,at:p,n:0}).n++})}
+  else EV.forEach(e=>{const p=posOf(e);if(!p)return;const c=city(e);(G[c]=G[c]||{c,at:p,n:0}).n++});
+  return Object.values(G);
 }
-document.getElementById("bl").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;SEL=SEL===b.dataset.b?"":b.dataset.b;bodies();draw()});
-
-function draw(){
-  const svg=document.getElementById("map");if(!world||!window.d3||!window.topojson)return;
-  const W=Math.max(300,svg.clientWidth||700),H=Math.round(W*0.5),sm=W<520;
-  const feats=topojson.feature(world,world.objects.countries).features.filter(f=>f.properties.name!=="Antarctica");
-  const proj=d3.geoEqualEarth().rotate([-30,0]).fitExtent([[4,4],[W-4,H-4]],{type:"FeatureCollection",features:feats}),path=d3.geoPath(proj);
-  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
-  let s=`<path d="${path({type:"Sphere"})}" fill="#F7F3EA" stroke="#CFC5B2" stroke-width=".8"/><path d="${path(d3.geoGraticule10())}" fill="none" stroke="#E6DDCC" stroke-width=".5"/>`;
-  s+=feats.map(f=>`<path d="${path(f)}" fill="${f.properties.name==="United Arab Emirates"?"#9A7543":"#E4DCCB"}" stroke="#BFB39C" stroke-width=".45"/>`).join("");
-  const G={};EV.forEach(e=>{const p=posOf(e);if(!p)return;const k=p.join(",");(G[k]=G[k]||{at:p,c:city(e),list:[]}).list.push(e)});
-  const H0=[HOME[1],HOME[0]],hp=proj(H0),labs=[];let HN=0;
-  Object.values(G).forEach(g=>{
-    const hit=!SEL||g.list.some(e=>bodiesOf(e).includes(SEL)),to=[g.at[1],g.at[0]];
-    if(d3.geoDistance(H0,to)>0.01)s+=`<path d="${path({type:"LineString",coordinates:[H0,to]})}" fill="none" stroke="${hit?"#14284B":"#B5AC9B"}" stroke-width="${hit?(sm?1:1.4):.7}" ${hit?"":'stroke-dasharray="2 3"'}/>`;
-    const [x,y]=proj(to);s+=`<circle cx="${x}" cy="${y}" r="${hit?(sm?3.5:4.5):3}" fill="${hit?"#14284B":"#F7F3EA"}" stroke="#14284B"/>`;
-    if(g.c==="أبوظبي"){HN=g.list.length;return}
-    if(hit)labs.push({x,y,t:g.c+(g.list.length>1?" · "+g.list.length:"")});
-  });
-  s+=`<circle cx="${hp[0]}" cy="${hp[1]}" r="${sm?4:5.5}" fill="#9A7543" stroke="#F7F3EA" stroke-width="1.5"/>`;
-  labs.push({x:hp[0],y:hp[1],t:"أبوظبي"+(HN>1?" · "+HN:""),home:1});
-  labs.sort((a,b)=>a.y-b.y);const placed=[];const fs=sm?12:15;
-  labs.forEach(l=>{let y=l.y-(fs*0.8);for(const p of placed){if(Math.abs(p.x-l.x)<fs*4&&Math.abs(p.y-y)<fs*1.1)y=p.y-fs*1.15}placed.push({x:l.x,y});
-    s+=`<text direction="rtl" x="${l.x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${fs}" text-anchor="middle" fill="${l.home?"#7A5A2E":"#14284B"}" paint-order="stroke" stroke="#F7F3EA" stroke-width="3">${esc(l.t)}</text>`});
-  svg.innerHTML=s;
+function eData(){
+  if(!EG)return;const g=groups(),H={lat:HOME[0],lng:HOME[1]},gold=MODE!=="rp";
+  EG.arcsData(g.filter(x=>x.c!=="أبوظبي").map(x=>({startLat:H.lat,startLng:H.lng,endLat:x.at[0],endLng:x.at[1],hot:x.c===HOT})))
+    .arcColor(a=>a.hot?["rgba(233,201,143,.25)","#E9C98F"]:gold?["rgba(198,164,106,.12)","rgba(233,201,143,.75)"]:["rgba(237,230,214,.08)","rgba(237,230,214,.6)"]).arcStroke(a=>a.hot?.8:.35)
+    .pointsData([{...H,c:"أبوظبي",home:1},...g.map(x=>({lat:x.at[0],lng:x.at[1],c:x.c,hot:x.c===HOT}))]).pointColor(p=>p.home||p.hot||gold?"#E9C98F":"#EDE6D6").pointRadius(p=>p.home?.5:p.hot?.55:.32)
+    .htmlElementsData([{...H,c:"أبوظبي",home:1},...g.filter(x=>x.c!=="أبوظبي").map(x=>({lat:x.at[0],lng:x.at[1],c:x.c,hot:x.c===HOT}))]).htmlElement(p=>{const e=document.createElement("div");e.className="elab"+(p.hot?" hot":"")+(p.home?" home":"");e.textContent=p.c;return e});
 }
+function cap(t){document.getElementById("cap").innerHTML=t}
+function setMode(m){if(m===MODE&&EG&&EG.__init)return;MODE=m;HOT="";cap(m==="rp"?"من أين صدرت <b>التقارير</b> التي ذكرت الدولة":m==="rm"?"<b>المحافل المعتمدة</b> في 2027":"<b>أبوظبي</b> ومدن المحافل");
+  if(!EG)return;EG.__init=1;eData();EG.controls().autoRotate=m==="top"&&!RM();EG.pointOfView(m==="rp"?{lat:36,lng:10,altitude:2.3}:m==="top"?{lat:26,lng:28,altitude:2.75}:{lat:34,lng:12,altitude:2.4},RM()?0:1600)}
+function fly(c,p,t){HOT=c;cap(t);if(!EG)return;eData();EG.controls().autoRotate=false;
+  const toR=x=>x*Math.PI/180,toD=x=>x*180/Math.PI,a=[toR(HOME[0]),toR(HOME[1])],b=[toR(p[0]),toR(p[1])];
+  const d=Math.acos(Math.min(1,Math.sin(a[0])*Math.sin(b[0])+Math.cos(a[0])*Math.cos(b[0])*Math.cos(b[1]-a[1])));let la=p[0],lo=p[1],al=2;
+  if(d>.05){const f=.62,A=Math.sin((1-f)*d)/Math.sin(d),B=Math.sin(f*d)/Math.sin(d),x=A*Math.cos(a[0])*Math.cos(a[1])+B*Math.cos(b[0])*Math.cos(b[1]),y=A*Math.cos(a[0])*Math.sin(a[1])+B*Math.cos(b[0])*Math.sin(b[1]),z=A*Math.sin(a[0])+B*Math.sin(b[0]);la=toD(Math.atan2(z,Math.hypot(x,y)));lo=toD(Math.atan2(y,x));al=Math.min(3,1.7+d*.75)}
+  EG.pointOfView({lat:la,lng:lo,altitude:al},RM()?0:1400)}
+function earthInit(){
+  const el=document.getElementById("earth");let ok=false;try{const c=document.createElement("canvas");ok=!!(c.getContext("webgl2")||c.getContext("webgl"))}catch(_){}
+  if(!ok||!window.Globe){document.body.classList.add("noearth");return}
+  try{EG=Globe({animateIn:false})(el).globeImageUrl("earth.jpg").backgroundColor("rgba(0,0,0,0)").showAtmosphere(true).atmosphereColor("#9fb6dd").atmosphereAltitude(.14).arcAltitudeAutoScale(.42).pointAltitude(.006).pointResolution(16).htmlAltitude(.012).htmlTransitionDuration(0);
+    const ct=EG.controls();ct.enableZoom=false;ct.enablePan=false;ct.autoRotateSpeed=.35;
+    const sz=()=>EG.width(el.clientWidth).height(el.clientHeight);sz();new ResizeObserver(sz).observe(el);const m=MODE;MODE="";setMode(m)}catch(_){EG=null;document.body.classList.add("noearth")}
+}
+{const s=document.createElement("script");s.src="globe.gl.min.js";s.async=true;s.onload=earthInit;s.onerror=()=>document.body.classList.add("noearth");document.head.appendChild(s)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){setMode(e.target.id);document.querySelectorAll(".plan a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}}),{rootMargin:"-40% 0px -55% 0px"});
+["top","rm","rp"].forEach(i=>io.observe(document.getElementById(i)));
+MODE="top";cap("<b>أبوظبي</b> ومدن المحافل");
+document.addEventListener("click",ev=>{const b=ev.target.closest("[data-fly]");if(!b)return;const p=b.dataset.fly.split(",").map(Number);fly(b.dataset.c,p,b.dataset.cap)});
+document.addEventListener("keydown",ev=>{if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches&&ev.target.matches(".ch[data-fly]")){ev.preventDefault();ev.target.click()}});
 
-function render(){
-  const A=EV,now=Date.now();
-  const D=A.filter(e=>okD(e.start)&&e.start.slice(0,4)==="2027"),U=A.filter(e=>!D.includes(e));
-  const fut=D.filter(e=>endT(e)>=now),nx=fut[0];
-  const cs=[...new Set(A.map(city).filter(Boolean))];
-  document.getElementById("next").innerHTML=nx?`<div class="num">${days(nx)}<small>يوماً</small></div><div class="k">المحفل القادم</div><h2>${esc(nx.short)}</h2><div class="w">${esc(when(nx))} · ${esc(city(nx))}${nx.track?" · "+esc(nx.track):""}</div>`:`<div class="num">${A.length}<small>محافل</small></div><div class="k">لا محافل قادمة بمواعيد مؤكدة</div><h2>المحافل المعتمدة</h2>`;
-  document.getElementById("kp").innerHTML=`<div><b>${A.length}</b>محافل معتمدة</div><div><b>${A.filter(e=>e.prio==="قصوى").length}</b>أولوية قصوى</div><div><b>${cs.length}</b>مدن</div>`;
+/* ---- render ---- */
+function renderEV(){
+  const now=Date.now(),D=EV.filter(e=>okD(e.start)&&e.start.slice(0,4)==="2027"),U=EV.filter(e=>!D.includes(e)),nx=D.filter(e=>endT(e)>=now)[0];
+  const cs=[...new Set(EV.map(city).filter(Boolean))];
+  document.getElementById("next").innerHTML=nx?`<div class="t"><b>${esc(nx.short)}</b><span>المحفل القادم</span></div><div class="b"><div class="num">${days(nx)}<small>يوماً</small></div><div class="w">${esc(when(nx))} · ${esc(city(nx))}${nx.track?"<br>"+esc(nx.track):""}</div></div>`:`<div class="t"><b>${EV.length} محافل معتمدة</b><span>لا مواعيد قادمة مؤكدة</span></div>`;
+  document.getElementById("kp").innerHTML=`<div><b>${EV.length}</b>محافل معتمدة</div><div><b>${EV.filter(e=>e.prio==="قصوى").length}</b>أولوية قصوى</div><div><b>${cs.length}</b>مدن</div>`;
   const M=Array.from({length:12},()=>[]);D.forEach(e=>M[+e.start.slice(5,7)-1].push(e));
   const cm=new Date().getUTCFullYear()===2027?new Date().getUTCMonth():-1;
-  document.getElementById("year").innerHTML=MONTHS.map((m,i)=>`<div class="mo${M[i].length?"":" e"}${i%3===0&&i?" q":""}${i===cm?" now":""}"><div class="mn">${m}</div><div class="ev">${M[i].map(e=>{const org=bodiesOf(e).join(" / ");return `<div class="it${e.prio==="قصوى"?" top":""}${endT(e)<now?" past":""}${e===nx?" nx":""}"><b>${esc(e.short)}</b><span>${esc(when(e))} · ${esc(city(e))}${org?" · "+esc(org):""}</span></div>`}).join("")}</div></div>`).join("");
-  document.getElementById("und").innerHTML=U.length?`<b>طوال العام أو بلا موعد مؤكد:</b> ${U.map(e=>esc(e.short)).join("، ")}`:"";
-  document.getElementById("cnt").textContent=A.length?`${A.length} محافل معتمدة`:"";
-  bodies();draw();
+  document.getElementById("year").innerHTML=MONTHS.map((m,i)=>`<div class="mo${M[i].length?" has":" e"}${i%3===0?" q":""}${i===cm?" now":""}"><div class="mn"><i></i>${m}</div>${M[i].map(e=>{const p=posOf(e),o=orgOf(e);return `<div class="ch${e.prio==="قصوى"?" top":""}${endT(e)<now?" past":""}" tabindex="0"${p?` data-fly="${p.join(",")}" data-c="${esc(city(e))}" data-cap="<b>${esc(city(e))}</b> · ${esc(e.short)}"`:""}><b>${esc(e.short)}</b><span>${esc(when(e))} · ${esc(city(e))}${o?" · "+esc(o):""}</span></div>`}).join("")}</div>`).join("");
+  document.getElementById("und").innerHTML=U.length?`طوال العام أو بلا موعد مؤكد: ${U.map(e=>esc(e.short)).join("، ")}`:"";
 }
-
+function renderMEN(){
+  const c=k=>MEN.filter(m=>m.kind===k).length;
+  document.getElementById("mst").innerHTML=MEN.length?`<span><b>${MEN.length}</b>تقريراً</span><span><b>${c("إيجابي")}</b>إيجابية</span><span><b>${c("سياقي")}</b>سياقية</span><span><b>${c("انتقادي")}</b>انتقادية ومعها الرد</span>`:"";
+  document.getElementById("mf").innerHTML=MEN.length?[["","الكل"],["إيجابي","إيجابية"],["سياقي","سياقية"],["انتقادي","انتقادية"]].map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${KF===k}">${l}</button>`).join(""):"";
+  const L=MEN.filter(m=>!KF||m.kind===KF),G={};L.forEach(m=>{(G[m.body]=G[m.body]||[]).push(m)});
+  document.getElementById("ml").innerHTML=Object.entries(G).map(([b,l])=>{const c=bodyCity(b),p=c&&at(c);return `<section class="grp"><header${p?` data-fly="${p.join(",")}" data-c="${esc(c)}" data-cap="<b>${esc(c)}</b> · ${esc(b)}"`:""}><h3>${esc(b)}</h3><span>${l.length} ${l.length>2?"تقارير":"تقرير"}</span></header>`+l.sort((a,b)=>(a.ord||0)-(b.ord||0)).map(m=>`<details><summary><span class="nm">${esc(m.title)}${m.brief?`<small>${esc(m.brief)}</small>`:""}</span><span class="when">${esc(m.date||"")}<span class="tag ${KCL[m.kind]||"k-ctx"}">${esc(m.kind||"")}</span></span></summary><div class="dt"><div><span class="lab">ماذا قيل</span><p>${esc(m.says)}</p></div>${m.reply?`<div class="reply"><span class="lab">سرديتنا والدليل</span><p>${esc(m.reply)}</p></div>`:""}${m.url?`<div><a href="${esc(m.url)}" target="_blank" rel="noopener">فتح المصدر</a></div>`:""}</div></details>`).join("")+`</section>`}).join("")||'<p class="empty">لا تقارير في هذا التصنيف.</p>';
+}
+document.getElementById("mf").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;KF=b.dataset.k;renderMEN()});
 let last="";
 async function load(){
-  try{
-    const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;
-    const j=await r.json(),sig=JSON.stringify(j);if(sig===last)return;last=sig;
-    EV=(j.events||[]).slice().sort((a,b)=>String(a.start||"9999").localeCompare(String(b.start||"9999")));
+  try{const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json(),sig=JSON.stringify(j);if(sig===last)return;last=sig;
+    EV=(j.events||[]).slice().sort((a,b)=>String(a.start||"9999").localeCompare(String(b.start||"9999")));MEN=j.mentions||[];
     if(j.updated){const t=new Date(j.updated);if(!isNaN(t))document.getElementById("at").textContent="آخر تحديث "+t.toLocaleString("ar-AE",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"})}
-    render();
+    renderEV();renderMEN();eData();
   }catch(_){}
 }
-(async()=>{try{const r=await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json");if(r.ok)world=await r.json()}catch(_){}draw()})();
-load();
-setInterval(load,5*60*1000);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
-let rw=0;const ro=new ResizeObserver(()=>{const w=document.getElementById("map").clientWidth;if(w!==rw){rw=w;draw()}});ro.observe(document.getElementById("map"));
+load();setInterval(load,5*60*1000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
 }
 </script>
 </body>

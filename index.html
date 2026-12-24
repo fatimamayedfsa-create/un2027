@@ -96,6 +96,19 @@ summary .when{color:#A9C4E6;font-size:14px;text-align:end;white-space:nowrap}
 }
 @media(max-width:560px){.mo .mn{width:72px}.ch{flex-basis:100%}h1{font-size:38px}}
 @media (prefers-reduced-motion:reduce){.ch{transition:none}}
+
+.tun{position:relative;height:calc(12 * 72vh + 100vh);margin-left:calc(-1 * var(--earthW));width:100vw;z-index:3;background:#06080F}
+.tun-st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.tun canvas{display:block;width:100%;height:100%}
+.tun-hud{position:absolute;inset:auto 0 0 0;padding:0 clamp(20px,5vw,72px) calc(28px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:flex-start;gap:4px;pointer-events:none;background:linear-gradient(0deg,rgba(6,8,15,.85),transparent)}
+.tun-k{color:#C6A46A;font-size:15px}.tun-m{color:#EDE6D6;font-size:clamp(40px,6vw,76px);line-height:1.05}
+.tun-bar{display:flex;gap:6px;margin-top:6px}.tun-bar i{width:22px;height:2px;background:rgba(237,230,214,.2)}.tun-bar i.on{background:#C6A46A}.tun-bar i.has{box-shadow:0 -4px 0 -1px rgba(198,164,106,.6)}
+.tun-h{color:#9A9283;font-size:13.5px;margin-top:6px}
+body.in-tun #cap{opacity:0}
+@media (prefers-reduced-motion:reduce){.tun{display:none}}
+@media(max-width:999px){.tun{margin-left:0}.tun-bar i{width:16px}}
+#earthBig{position:absolute;inset:0;display:grid;place-items:center;font-family:"Times New Roman",Times,serif;font-size:calc(var(--earthW) * .16);color:transparent;-webkit-text-stroke:1px rgba(198,164,106,.35);white-space:nowrap;pointer-events:none;transition:opacity .6s;z-index:0;direction:ltr}
+#earthBig.swap{opacity:0}#earth>div:not(#earthBig){position:relative;z-index:1}
 </style>
 </head>
 <body>
@@ -110,6 +123,7 @@ summary .when{color:#A9C4E6;font-size:14px;text-align:end;white-space:nowrap}
   <div class="next" id="next"></div>
   <div class="facts" id="kp"></div>
 </div></section>
+<div id="tun" class="tun"><div class="tun-st"><canvas aria-hidden="true"></canvas><div class="tun-hud"><div class="tun-k">خارطة الطريق 2027 · رحلة السنة</div><div class="tun-m" id="tunM">يناير</div><div class="tun-bar" id="tunBar"></div><div class="tun-h">مرّر للأسفل لتعبر الشهور</div></div></div></div>
 <section class="band" id="rm"><div class="in">
   <div class="kick">خارطة الطريق</div>
   <h2>من يناير إلى ديسمبر 2027</h2>
@@ -131,7 +145,7 @@ summary .when{color:#A9C4E6;font-size:14px;text-align:end;white-space:nowrap}
 const MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 const CITY={"أبوظبي":[24.45,54.38],"دبي":[25.2,55.27],"نيويورك":[40.75,-73.97],"فيينا":[48.21,16.37],"جنيف":[46.2,6.14],"نيروبي":[-1.29,36.82],"أديس أبابا":[9.03,38.74],"جاكرتا":[-6.2,106.85],"سنداي":[38.27,140.87],"طوكيو":[35.68,139.69],"تورينو":[45.07,7.69],"روما":[41.9,12.5],"باريس":[48.86,2.35],"لندن":[51.5,-0.12],"برلين":[52.52,13.4],"بروكسل":[50.85,4.35],"لاهاي":[52.08,4.3],"مدريد":[40.42,-3.7],"باكو":[40.41,49.87],"طشقند":[41.3,69.24],"الدوحة":[25.29,51.53],"الرياض":[24.71,46.68],"القاهرة":[30.04,31.24],"بانكوك":[13.75,100.5],"سنغافورة":[1.35,103.82],"سيول":[37.57,126.98],"بكين":[39.9,116.4],"نيودلهي":[28.61,77.21],"ليون":[45.76,4.84],"واشنطن":[38.9,-77.04]};
 const HOME=[24.45,54.38];
-const BODYCITY=[[/UNODC|المؤتمر الخامس عشر|فيينا/,"فيينا"],[/UNICRI|تورينو/,"تورينو"],[/ILO|OHCHR|الإجراءات الخاصة|مجلس حقوق الإنسان|جنيف|IOM|UNHCR/,"جنيف"],[/UNCT|في دولة الإمارات/,"أبوظبي"],[/INTERPOL|الإنتربول/,"ليون"],[/FATF/,"باريس"],[/الولايات المتحدة/,"واشنطن"],[/المملكة المتحدة|بريطانيا/,"لندن"],[/الاتحاد الأوروبي/,"بروكسل"],[/OIOS|UNOCT|UNPOL|شرطة الأمم المتحدة|مجلس الأمن|الأمين العام|UN Women|UNICEF|نيويورك/,"نيويورك"]];
+const BODYCITY=[[/UNODC|المؤتمر الخامس عشر|فيينا/,"فيينا"],[/UNICRI|تورينو/,"تورينو"],[/ILO|OHCHR|الإجراءات الخاصة|مجلس حقوق الإنسان|جنيف|UNHCR/,"جنيف"],[/UNCT|في دولة الإمارات/,"أبوظبي"],[/INTERPOL|الإنتربول/,"ليون"],[/FATF/,"باريس"],[/الولايات المتحدة/,"واشنطن"],[/المملكة المتحدة|بريطانيا/,"لندن"],[/الاتحاد الأوروبي/,"بروكسل"],[/OIOS|UNOCT|UNPOL|شرطة الأمم المتحدة|مجلس الأمن|الأمين العام|UN Women|UNICEF|نيويورك/,"نيويورك"]];
 const EXTRA={"واشنطن":[38.9,-77.04],"ليون":[45.76,4.84],"بروكسل":[50.85,4.35],"تورينو":[45.07,7.69]};
 const at=c=>CITY[c]||EXTRA[c]||null;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -164,9 +178,9 @@ function eData(){
     .htmlElementsData([{...H,c:"أبوظبي",home:1},...g.filter(x=>x.c!=="أبوظبي").map(x=>({lat:x.at[0],lng:x.at[1],c:x.c,hot:x.c===HOT}))]).htmlElement(p=>{const e=document.createElement("div");e.className="elab"+(p.hot?" hot":"")+(p.home?" home":"");e.textContent=p.c;return e});
 }
 function cap(t){document.getElementById("cap").innerHTML=t}
-function setMode(m){if(m===MODE&&EG&&EG.__init)return;MODE=m;HOT="";cap(m==="rp"?"من أين صدرت <b>التقارير</b> التي ذكرت الدولة":m==="rm"?"<b>المحافل المعتمدة</b> في 2027":"<b>أبوظبي</b> ومدن المحافل");
+function setMode(m){if(m===MODE&&EG&&EG.__init)return;MODE=m;HOT="";try{bigWord("2027")}catch(_){}cap(m==="rp"?"من أين صدرت <b>التقارير</b> التي ذكرت الدولة":m==="rm"?"<b>المحافل المعتمدة</b> في 2027":"<b>أبوظبي</b> ومدن المحافل");
   if(!EG)return;EG.__init=1;eData();EG.controls().autoRotate=m==="top"&&!RM();EG.pointOfView(m==="rp"?{lat:36,lng:10,altitude:2.3}:m==="top"?{lat:26,lng:28,altitude:2.75}:{lat:34,lng:12,altitude:2.4},RM()?0:1600)}
-function fly(c,p,t){HOT=c;cap(t);if(!EG)return;eData();EG.controls().autoRotate=false;
+function fly(c,p,t){HOT=c;cap(t);bigWord(CITY_EN[c]||"2027");if(!EG)return;eData();EG.controls().autoRotate=false;
   const toR=x=>x*Math.PI/180,toD=x=>x*180/Math.PI,a=[toR(HOME[0]),toR(HOME[1])],b=[toR(p[0]),toR(p[1])];
   const d=Math.acos(Math.min(1,Math.sin(a[0])*Math.sin(b[0])+Math.cos(a[0])*Math.cos(b[0])*Math.cos(b[1]-a[1])));let la=p[0],lo=p[1],al=2;
   if(d>.05){const f=.62,A=Math.sin((1-f)*d)/Math.sin(d),B=Math.sin(f*d)/Math.sin(d),x=A*Math.cos(a[0])*Math.cos(a[1])+B*Math.cos(b[0])*Math.cos(b[1]),y=A*Math.cos(a[0])*Math.sin(a[1])+B*Math.cos(b[0])*Math.sin(b[1]),z=A*Math.sin(a[0])+B*Math.sin(b[0]);la=toD(Math.atan2(z,Math.hypot(x,y)));lo=toD(Math.atan2(y,x));al=Math.min(3,1.7+d*.75)}
@@ -176,7 +190,7 @@ function earthInit(){
   if(!ok||!window.Globe){document.body.classList.add("noearth");return}
   try{EG=Globe({animateIn:false})(el).globeImageUrl("earth.jpg").backgroundColor("rgba(0,0,0,0)").showAtmosphere(true).atmosphereColor("#9fb6dd").atmosphereAltitude(.14).arcAltitudeAutoScale(.42).pointAltitude(.006).pointResolution(16).htmlAltitude(.012).htmlTransitionDuration(0);
     const ct=EG.controls();ct.enableZoom=false;ct.enablePan=false;ct.autoRotateSpeed=.35;
-    const sz=()=>EG.width(el.clientWidth).height(el.clientHeight);sz();new ResizeObserver(sz).observe(el);const m=MODE;MODE="";setMode(m)}catch(_){EG=null;document.body.classList.add("noearth")}
+    if(!document.getElementById("earthBig"))el.insertAdjacentHTML("afterbegin",'<div id="earthBig">2027</div>');const sz=()=>EG.width(el.clientWidth).height(el.clientHeight);sz();new ResizeObserver(sz).observe(el);const m=MODE;MODE="";setMode(m)}catch(_){EG=null;document.body.classList.add("noearth")}
 }
 {const s=document.createElement("script");s.src="globe.gl.min.js";s.async=true;s.onload=earthInit;s.onerror=()=>document.body.classList.add("noearth");document.head.appendChild(s)}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){setMode(e.target.id);document.querySelectorAll(".plan a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}}),{rootMargin:"-40% 0px -55% 0px"});
@@ -185,6 +199,21 @@ MODE="top";cap("<b>أبوظبي</b> ومدن المحافل");
 document.addEventListener("click",ev=>{const b=ev.target.closest("[data-fly]");if(!b)return;const p=b.dataset.fly.split(",").map(Number);fly(b.dataset.c,p,b.dataset.cap)});
 document.addEventListener("keydown",ev=>{if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches&&ev.target.matches(".ch[data-fly]")){ev.preventDefault();ev.target.click()}});
 
+
+/* ---- tunnel + giant word ---- */
+const CITY_EN={"نيويورك":"NEW YORK","جنيف":"GENEVA","فيينا":"VIENNA","نيروبي":"NAIROBI","أبوظبي":"ABU DHABI","دبي":"DUBAI","جاكرتا":"JAKARTA","سنداي":"SENDAI","تورينو":"TURIN","أديس أبابا":"ADDIS ABABA","ليون":"LYON","باريس":"PARIS","واشنطن":"WASHINGTON","لندن":"LONDON","بروكسل":"BRUSSELS"};
+function bigWord(w){const b=document.getElementById("earthBig");if(!b||b.textContent===w)return;b.classList.add("swap");setTimeout(()=>{b.textContent=w;b.classList.remove("swap")},350)}
+let TUN=null,TUNSIG="";
+function tunData(){const M=Array.from({length:12},()=>[]);EV.filter(e=>okD(e.start)&&e.start.slice(0,4)==="2027").forEach(e=>M[+e.start.slice(5,7)-1].push({short:e.short,when:when(e),city:city(e),top:e.prio==="قصوى"}));return M}
+function tunBar(M,on){document.getElementById("tunBar").innerHTML=M.map((l,i)=>`<i class="${i<=on?"on":""}${l.length?" has":""}"></i>`).join("")}
+function tunUpdate(){const host=document.querySelector("#tun .tun-st");let rm=false;try{rm=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(_){}if(rm)return;
+  const M=tunData(),sig=JSON.stringify(M);if(sig===TUNSIG&&TUN)return;TUNSIG=sig;
+  if(TUN){TUN.update(M,MONTHS);return}
+  if(!window.Tunnel){if(!tunUpdate.l){tunUpdate.l=1;const s=document.createElement("script");s.src="tunnel.min.js";s.async=true;s.onload=()=>{TUNSIG="";tunUpdate()};s.onerror=()=>{document.getElementById("tun").style.display="none"};document.head.appendChild(s)}return}
+  TUN=window.Tunnel.init(host,{months:M,monthNames:MONTHS,onMonth:i=>{document.getElementById("tunM").textContent=i<0?"يناير":MONTHS[i];tunBar(M,i)}});tunBar(M,-1);
+  if(!TUN){document.getElementById("tun").style.display="none";return}
+  new IntersectionObserver(es=>document.body.classList.toggle("in-tun",es[0].isIntersecting),{rootMargin:"-10% 0px -10% 0px"}).observe(document.getElementById("tun"));
+}
 /* ---- render ---- */
 function renderEV(){
   const now=Date.now(),D=EV.filter(e=>okD(e.start)&&e.start.slice(0,4)==="2027"),U=EV.filter(e=>!D.includes(e)),nx=D.filter(e=>endT(e)>=now)[0];
@@ -209,7 +238,7 @@ async function load(){
   try{const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json(),sig=JSON.stringify(j);if(sig===last)return;last=sig;
     EV=(j.events||[]).slice().sort((a,b)=>String(a.start||"9999").localeCompare(String(b.start||"9999")));MEN=j.mentions||[];
     if(j.updated){const t=new Date(j.updated);if(!isNaN(t))document.getElementById("at").textContent="آخر تحديث "+t.toLocaleString("ar-AE",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"})}
-    renderEV();renderMEN();eData();
+    renderEV();renderMEN();eData();tunUpdate();
   }catch(_){}
 }
 load();setInterval(load,5*60*1000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});

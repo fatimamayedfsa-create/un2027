@@ -109,6 +109,19 @@ body.in-tun #cap{opacity:0}
 @media(max-width:999px){.tun{margin-left:0}.tun-bar i{width:16px}}
 #earthBig{position:absolute;inset:0;display:grid;place-items:center;font-family:"Times New Roman",Times,serif;font-size:calc(var(--earthW) * .16);color:transparent;-webkit-text-stroke:1px rgba(198,164,106,.35);white-space:nowrap;pointer-events:none;transition:opacity .6s;z-index:0;direction:ltr}
 #earthBig.swap{opacity:0}#earth>div:not(#earthBig){position:relative;z-index:1}
+
+#year{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mo,.mo.q,.mo.e{display:flex;flex-direction:column;gap:6px;border:1px solid #C6A46A;padding:10px;min-height:118px;background:rgba(6,8,15,.6)}
+.mo.e{border-color:rgba(237,230,214,.1)}
+.mo .mn{width:auto;padding:0;justify-content:space-between;font-size:16px}
+.mo .mn i{display:none}
+.mo.now{box-shadow:inset 0 0 0 1px #E3C48D,0 0 0 3px rgba(198,164,106,.18)}
+.mo.now .mn::after{content:"الآن";font-size:12px;color:#E3C48D}
+.ch{flex:none;background:#FBF8F2;border-inline-start:2px solid #C6A46A;padding:5px 8px}
+.ch.top{border-inline-start-color:#14284B}
+.ch:hover,.ch:focus-visible{background:#fff}
+.ch b{color:#14284B;font-size:15px}.ch span{display:block;color:#5A5446;font-size:12.5px;line-height:1.4;margin-top:2px}
+@media(max-width:760px){#year{grid-template-columns:repeat(2,minmax(0,1fr))}.mo{min-height:96px}}
 </style>
 </head>
 <body>
@@ -123,11 +136,10 @@ body.in-tun #cap{opacity:0}
   <div class="next" id="next"></div>
   <div class="facts" id="kp"></div>
 </div></section>
-<div id="tun" class="tun"><div class="tun-st"><canvas aria-hidden="true"></canvas><div class="tun-hud"><div class="tun-k">خارطة الطريق 2027 · رحلة السنة</div><div class="tun-m" id="tunM">يناير</div><div class="tun-bar" id="tunBar"></div><div class="tun-h">مرّر للأسفل لتعبر الشهور</div></div></div></div>
 <section class="band" id="rm"><div class="in">
   <div class="kick">خارطة الطريق</div>
   <h2>من يناير إلى ديسمبر 2027</h2>
-  <p class="legend">اضغط على أي محفل لتنتقل إليه الكرة. الإطار الأبيض للأولوية القصوى.</p>
+  <p class="legend">اضغط على أي محفل لتنتقل إليه الكرة. الإطار الكحلي للأولوية القصوى.</p>
   <div id="year" style="margin-top:14px"></div><div class="und" id="und"></div>
 </div></section>
 <section class="band" id="rp"><div class="in">
@@ -238,7 +250,7 @@ async function load(){
   try{const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json(),sig=JSON.stringify(j);if(sig===last)return;last=sig;
     EV=(j.events||[]).slice().sort((a,b)=>String(a.start||"9999").localeCompare(String(b.start||"9999")));MEN=j.mentions||[];
     if(j.updated){const t=new Date(j.updated);if(!isNaN(t))document.getElementById("at").textContent="آخر تحديث "+t.toLocaleString("ar-AE",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"})}
-    renderEV();renderMEN();eData();tunUpdate();
+    renderEV();renderMEN();eData();
   }catch(_){}
 }
 load();setInterval(load,5*60*1000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
